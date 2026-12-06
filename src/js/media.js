@@ -1,33 +1,63 @@
-/** Video modal (YouTube, loaded only on demand), image lightbox, custom cursor, lazy iframes. */
+/** Film lightbox player and inline film-page player (YouTube, loaded only on demand), photo lightbox. */
 import { qs, qsa, lockScroll, unlockScroll } from './core.js';
 
 const YT_ID = /^[\w-]{6,20}$/;
 
+/**
+ * @param {string} id YouTube id
+ * @param {number} start seconds
+ * @param {string} title accessible name
+ * @returns {HTMLIFrameElement}
+ */
+function ytFrame(id, start, title) {
+  const iframe = document.createElement('iframe');
+  iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1${start ? `&start=${start}` : ''}`;
+  iframe.title = title || 'Film player';
+  iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  iframe.allowFullscreen = true;
+  return iframe;
+}
+
+/** Any [data-video] element opens that film in the lightbox player (never a new tab). */
 export function initVideoModal() {
   const dialog = qs('[data-vmodal]');
   const frame = qs('[data-vmodal-frame]');
+  const cap = qs('[data-vmodal-cap]');
   if (!dialog || !frame) return;
 
   const close = () => { if (dialog.open) dialog.close(); };
-  dialog.addEventListener('close', () => { frame.replaceChildren(); unlockScroll(); });
+  dialog.addEventListener('close', () => {
+    frame.replaceChildren();
+    if (cap) cap.textContent = '';
+    unlockScroll();
+  });
   dialog.addEventListener('click', (e) => { if (e.target === dialog) close(); });
   qs('[data-vmodal-close]', dialog).addEventListener('click', close);
 
   document.addEventListener('click', (e) => {
     const trigger = e.target.closest('[data-video]');
-    if (!trigger) return;
+    if (!trigger || e.metaKey || e.ctrlKey || e.shiftKey) return;
     const id = trigger.dataset.video;
     if (!YT_ID.test(id)) return;
     e.preventDefault();
     const start = Number.parseInt(trigger.dataset.start || '0', 10);
-    const iframe = document.createElement('iframe');
-    iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1${start ? `&start=${start}` : ''}`;
-    iframe.title = trigger.getAttribute('aria-label') || 'Video player';
-    iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    iframe.allowFullscreen = true;
-    frame.replaceChildren(iframe);
+    const caption = trigger.dataset.caption || '';
+    frame.replaceChildren(ytFrame(id, start, caption || trigger.getAttribute('aria-label')));
+    if (cap) cap.textContent = caption;
     lockScroll();
     dialog.showModal();
+  });
+}
+
+/** Film pages: the still is a poster; pressing play swaps in the film, in place. */
+export function initInlinePlayer() {
+  qsa('[data-player]').forEach((box) => {
+    const btn = qs('[data-player-play]', box);
+    if (!btn || !YT_ID.test(box.dataset.id)) return;
+    btn.addEventListener('click', () => {
+      box.classList.add('is-playing');
+      box.replaceChildren(ytFrame(box.dataset.id, Number.parseInt(box.dataset.start || '0', 10), box.dataset.title));
+    });
   });
 }
 
@@ -72,38 +102,4 @@ export function initLightbox() {
     if (Math.abs(dx) > 45) show(index + (dx < 0 ? 1 : -1));
     x0 = null;
   });
-}
-
-export function initCursor(gsap) {
-  const cursor = qs('[data-cursor-el]');
-  if (!cursor || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  const label = qs('[data-cursor-label]', cursor);
-  const xTo = gsap.quickTo(cursor, 'x', { duration: 0.35, ease: 'power3' });
-  const yTo = gsap.quickTo(cursor, 'y', { duration: 0.35, ease: 'power3' });
-  window.addEventListener('pointermove', (e) => { xTo(e.clientX); yTo(e.clientY); }, { passive: true });
-  document.addEventListener('pointerover', (e) => {
-    const t = e.target.closest('[data-cursor]');
-    if (t) {
-      label.textContent = t.dataset.cursor;
-      cursor.classList.add('is-label', 'is-visible');
-    }
-  });
-  document.addEventListener('pointerout', (e) => {
-    const t = e.target.closest('[data-cursor]');
-    if (t && !t.contains(e.relatedTarget)) cursor.classList.remove('is-label', 'is-visible');
-  });
-  document.addEventListener('pointerleave', () => cursor.classList.remove('is-visible'));
-}
-
-export function initLazyIframes() {
-  const frames = qsa('[data-lazy-iframe]');
-  if (!frames.length) return;
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (!en.isIntersecting) return;
-      en.target.src = en.target.dataset.src;
-      io.unobserve(en.target);
-    });
-  }, { rootMargin: '400px' });
-  frames.forEach((f) => io.observe(f));
 }

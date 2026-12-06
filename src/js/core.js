@@ -32,37 +32,21 @@ export function scrollToTarget(el, immediate = false) {
 export function initHeader() {
   const header = qs('[data-header]');
   if (!header) return;
+  // Over the home film the header stays transparent (white type) until the film has scrolled away.
+  const media = header.classList.contains('site-header--over') ? qs('[data-hero]') : null;
   let lastY = window.scrollY;
   const update = () => {
     const y = window.scrollY;
-    header.classList.toggle('is-scrolled', y > 24);
+    const threshold = media ? media.offsetHeight - header.offsetHeight : 24;
+    header.classList.toggle('is-scrolled', y > threshold);
     // Tuck the header away while reading downwards; bring it back on any upward scroll
-    const dropdownOpen = !!qs('.nav__item--dd.is-open', header);
     if (Math.abs(y - lastY) > 6) {
-      header.classList.toggle('is-hidden', y > lastY && y > window.innerHeight * 0.6 && !dropdownOpen);
+      header.classList.toggle('is-hidden', y > lastY && y > window.innerHeight * 0.6);
       lastY = y;
     }
   };
   update();
   window.addEventListener('scroll', update, { passive: true });
-}
-
-export function initDropdown() {
-  qsa('[data-dropdown]').forEach((item) => {
-    const btn = qs('.nav__chev', item);
-    let timer;
-    const set = (open) => {
-      item.classList.toggle('is-open', open);
-      btn.setAttribute('aria-expanded', String(open));
-    };
-    item.addEventListener('mouseenter', () => { clearTimeout(timer); set(true); });
-    item.addEventListener('mouseleave', () => { timer = setTimeout(() => set(false), 160); });
-    btn.addEventListener('click', () => set(!item.classList.contains('is-open')));
-    item.addEventListener('focusout', (e) => { if (!item.contains(e.relatedTarget)) set(false); });
-    item.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { set(false); btn.focus(); }
-    });
-  });
 }
 
 export function initDrawer() {

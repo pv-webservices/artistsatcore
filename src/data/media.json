@@ -1,117 +1,4 @@
 {
- "1-Finance.png": {
-  "slug": "1-finance-p",
-  "w": 320,
-  "h": 369,
-  "widths": [
-   320
-  ],
-  "logo": true
- },
- "AbInBev.png": {
-  "slug": "abinbev-p",
-  "w": 320,
-  "h": 58,
-  "widths": [
-   320
-  ],
-  "logo": true
- },
- "AC-1.jpeg": {
-  "slug": "ac-1-e",
-  "w": 1203,
-  "h": 800,
-  "widths": [
-   480,
-   960,
-   1203
-  ]
- },
- "AC-2.jpeg": {
-  "slug": "ac-2-e",
-  "w": 750,
-  "h": 421,
-  "widths": [
-   480,
-   750
-  ]
- },
- "AC-3.jpeg": {
-  "slug": "ac-3-e",
-  "w": 830,
-  "h": 622,
-  "widths": [
-   480,
-   830
-  ]
- },
- "AC-4.jpeg": {
-  "slug": "ac-4-e",
-  "w": 1200,
-  "h": 800,
-  "widths": [
-   480,
-   960,
-   1200
-  ]
- },
- "AC-5.jpeg": {
-  "slug": "ac-5-e",
-  "w": 1440,
-  "h": 736,
-  "widths": [
-   480,
-   960,
-   1440
-  ]
- },
- "ai-hybrid": {
-  "slug": "ai-hybrid-p",
-  "w": 1536,
-  "h": 1024,
-  "widths": [
-   640,
-   1024,
-   1536
-  ]
- },
- "ai-studio": {
-  "slug": "ai-studio-p",
-  "w": 1536,
-  "h": 1024,
-  "widths": [
-   640,
-   1024,
-   1536
-  ]
- },
- "Airtel.png": {
-  "slug": "airtel-p",
-  "w": 320,
-  "h": 322,
-  "widths": [
-   320
-  ],
-  "logo": true
- },
- "American-Express.png": {
-  "slug": "american-express-p",
-  "w": 320,
-  "h": 105,
-  "widths": [
-   320
-  ],
-  "logo": true
- },
- "AU.png": {
-  "slug": "au-p",
-  "w": 320,
-  "h": 151,
-  "widths": [
-   320
-  ],
-  "logo": true
- },
  "Beyond-Duty.png": {
   "slug": "beyond-duty-p",
   "w": 1600,
@@ -142,15 +29,6 @@
    1600
   ]
  },
- "BillMelinda.png": {
-  "slug": "billmelinda-p",
-  "w": 320,
-  "h": 65,
-  "widths": [
-   320
-  ],
-  "logo": true
- },
  "Brookfield-Properties-in-India.png": {
   "slug": "brookfield-properties-in-india-p",
   "w": 1600,
@@ -160,15 +38,6 @@
    1024,
    1600
   ]
- },
- "BrookfieldProperties.png": {
-  "slug": "brookfieldproperties-p",
-  "w": 320,
-  "h": 143,
-  "widths": [
-   320
-  ],
-  "logo": true
  },
  "BTS-1.jpeg": {
   "slug": "bts-1-e",
@@ -752,15 +621,6 @@
    1600
   ]
  },
- "DLF.png": {
-  "slug": "dlf-p",
-  "w": 320,
-  "h": 112,
-  "widths": [
-   320
-  ],
-  "logo": true
- },
  "Gazi-Khan-Barna-1.png": {
   "slug": "gazi-khan-barna-1-p",
   "w": 1600,
@@ -801,57 +661,264 @@
    1600
   ]
  },
- "Hakuhodo.png": {
-  "slug": "hakuhodo-p",
-  "w": 320,
-  "h": 41,
+ "logo-1finance": {
+  "slug": "logo-1finance",
+  "w": 80,
+  "h": 92,
   "widths": [
-   320
+   80
   ],
   "logo": true
  },
- "Hyundai.png": {
-  "slug": "hyundai-p",
-  "w": 320,
-  "h": 186,
+ "logo-abinbev": {
+  "slug": "logo-abinbev",
+  "w": 232,
+  "h": 42,
   "widths": [
-   320
+   232
   ],
   "logo": true
  },
- "Matrix.png": {
-  "slug": "matrix-p",
-  "w": 320,
-  "h": 119,
+ "logo-airtel": {
+  "slug": "logo-airtel",
+  "w": 91,
+  "h": 92,
   "widths": [
-   320
+   91
   ],
   "logo": true
  },
- "MicroSoft.png": {
-  "slug": "microsoft-p",
-  "w": 320,
-  "h": 69,
+ "logo-amex": {
+  "slug": "logo-amex",
+  "w": 233,
+  "h": 76,
   "widths": [
-   320
+   233
   ],
   "logo": true
  },
- "Ministry.png": {
-  "slug": "ministry-p",
-  "w": 320,
+ "logo-au": {
+  "slug": "logo-au",
+  "w": 194,
+  "h": 92,
+  "widths": [
+   194
+  ],
+  "logo": true
+ },
+ "logo-binance": {
+  "slug": "logo-binance",
+  "w": 310,
+  "h": 61,
+  "widths": [
+   310
+  ],
+  "logo": true
+ },
+ "logo-brookfield": {
+  "slug": "logo-brookfield",
+  "w": 205,
+  "h": 92,
+  "widths": [
+   205
+  ],
+  "logo": true
+ },
+ "logo-dlf": {
+  "slug": "logo-dlf",
+  "w": 233,
+  "h": 81,
+  "widths": [
+   233
+  ],
+  "logo": true
+ },
+ "logo-gates": {
+  "slug": "logo-gates",
+  "w": 232,
+  "h": 46,
+  "widths": [
+   232
+  ],
+  "logo": true
+ },
+ "logo-hakuhodo": {
+  "slug": "logo-hakuhodo",
+  "w": 233,
+  "h": 29,
+  "widths": [
+   233
+  ],
+  "logo": true
+ },
+ "logo-hyundai": {
+  "slug": "logo-hyundai",
+  "w": 158,
+  "h": 92,
+  "widths": [
+   158
+  ],
+  "logo": true
+ },
+ "logo-jiohotstar": {
+  "slug": "logo-jiohotstar",
+  "w": 441,
   "h": 107,
   "widths": [
-   320
+   441
   ],
   "logo": true
  },
- "Mutal-Funds-02.png": {
-  "slug": "mutal-funds-02-p",
-  "w": 320,
-  "h": 194,
+ "logo-matrix": {
+  "slug": "logo-matrix",
+  "w": 232,
+  "h": 86,
   "widths": [
-   320
+   232
+  ],
+  "logo": true
+ },
+ "logo-mea": {
+  "slug": "logo-mea",
+  "w": 233,
+  "h": 77,
+  "widths": [
+   233
+  ],
+  "logo": true
+ },
+ "logo-mfsh": {
+  "slug": "logo-mfsh",
+  "w": 298,
+  "h": 181,
+  "widths": [
+   298
+  ],
+  "logo": true
+ },
+ "logo-microsoft": {
+  "slug": "logo-microsoft",
+  "w": 233,
+  "h": 50,
+  "widths": [
+   233
+  ],
+  "logo": true
+ },
+ "logo-naukri": {
+  "slug": "logo-naukri",
+  "w": 233,
+  "h": 44,
+  "widths": [
+   233
+  ],
+  "logo": true
+ },
+ "logo-ndtv": {
+  "slug": "logo-ndtv",
+  "w": 233,
+  "h": 46,
+  "widths": [
+   233
+  ],
+  "logo": true
+ },
+ "logo-nestle": {
+  "slug": "logo-nestle",
+  "w": 92,
+  "h": 92,
+  "widths": [
+   92
+  ],
+  "logo": true
+ },
+ "logo-network18": {
+  "slug": "logo-network18",
+  "w": 233,
+  "h": 69,
+  "widths": [
+   233
+  ],
+  "logo": true
+ },
+ "logo-news18": {
+  "slug": "logo-news18",
+  "w": 212,
+  "h": 92,
+  "widths": [
+   212
+  ],
+  "logo": true
+ },
+ "logo-samsung": {
+  "slug": "logo-samsung",
+  "w": 450,
+  "h": 151,
+  "widths": [
+   450
+  ],
+  "logo": true
+ },
+ "logo-sii": {
+  "slug": "logo-sii",
+  "w": 92,
+  "h": 92,
+  "widths": [
+   92
+  ],
+  "logo": true
+ },
+ "logo-star-health": {
+  "slug": "logo-star-health",
+  "w": 362,
+  "h": 164,
+  "widths": [
+   362
+  ],
+  "logo": true
+ },
+ "logo-un-peacekeeping": {
+  "slug": "logo-un-peacekeeping",
+  "w": 233,
+  "h": 52,
+  "widths": [
+   233
+  ],
+  "logo": true
+ },
+ "logo-unicef": {
+  "slug": "logo-unicef",
+  "w": 233,
+  "h": 56,
+  "widths": [
+   233
+  ],
+  "logo": true
+ },
+ "logo-viacom18": {
+  "slug": "logo-viacom18",
+  "w": 233,
+  "h": 44,
+  "widths": [
+   233
+  ],
+  "logo": true
+ },
+ "logo-voot": {
+  "slug": "logo-voot",
+  "w": 233,
+  "h": 81,
+  "widths": [
+   233
+  ],
+  "logo": true
+ },
+ "logo-walmart-foundation": {
+  "slug": "logo-walmart-foundation",
+  "w": 446,
+  "h": 263,
+  "widths": [
+   446
   ],
   "logo": true
  },
@@ -875,24 +942,6 @@
    1600
   ]
  },
- "Naukri.png": {
-  "slug": "naukri-p",
-  "w": 320,
-  "h": 60,
-  "widths": [
-   320
-  ],
-  "logo": true
- },
- "NDTV.png": {
-  "slug": "ndtv-p",
-  "w": 320,
-  "h": 64,
-  "widths": [
-   320
-  ],
-  "logo": true
- },
  "Nestle-Educate-A-GirlChild.png": {
   "slug": "nestle-educate-a-girlchild-p",
   "w": 1600,
@@ -903,33 +952,6 @@
    1600
   ]
  },
- "Nestle.png": {
-  "slug": "nestle-p",
-  "w": 320,
-  "h": 320,
-  "widths": [
-   320
-  ],
-  "logo": true
- },
- "Network18.png": {
-  "slug": "network18-p",
-  "w": 320,
-  "h": 95,
-  "widths": [
-   320
-  ],
-  "logo": true
- },
- "News18.png": {
-  "slug": "news18-p",
-  "w": 320,
-  "h": 139,
-  "widths": [
-   320
-  ],
-  "logo": true
- },
  "Samsung-Anushka-Menon.png": {
   "slug": "samsung-anushka-menon-p",
   "w": 1600,
@@ -938,44 +960,6 @@
    640,
    1024,
    1600
-  ]
- },
- "SII.png": {
-  "slug": "sii-p",
-  "w": 320,
-  "h": 320,
-  "widths": [
-   320
-  ],
-  "logo": true
- },
- "svc-avatar": {
-  "slug": "svc-avatar-p",
-  "w": 1024,
-  "h": 1536,
-  "widths": [
-   640,
-   1024
-  ]
- },
- "svc-post": {
-  "slug": "svc-post-p",
-  "w": 1536,
-  "h": 1024,
-  "widths": [
-   640,
-   1024,
-   1536
-  ]
- },
- "svc-vr": {
-  "slug": "svc-vr-p",
-  "w": 1536,
-  "h": 1024,
-  "widths": [
-   640,
-   1024,
-   1536
   ]
  },
  "Swacch-Bharat.png": {
@@ -998,42 +982,6 @@
    1600
   ]
  },
- "Unicif.png": {
-  "slug": "unicif-p",
-  "w": 320,
-  "h": 77,
-  "widths": [
-   320
-  ],
-  "logo": true
- },
- "UNP.png": {
-  "slug": "unp-p",
-  "w": 320,
-  "h": 73,
-  "widths": [
-   320
-  ],
-  "logo": true
- },
- "Viacom.png": {
-  "slug": "viacom-p",
-  "w": 320,
-  "h": 60,
-  "widths": [
-   320
-  ],
-  "logo": true
- },
- "Voot.png": {
-  "slug": "voot-p",
-  "w": 320,
-  "h": 111,
-  "widths": [
-   320
-  ],
-  "logo": true
- },
  "Westin-Brand-Film-1.png": {
   "slug": "westin-brand-film-1-p",
   "w": 1600,
@@ -1052,6 +1000,134 @@
    640,
    1024,
    1600
+  ]
+ },
+ "yt/1yH44MmODho.jpg": {
+  "slug": "yt-1yh44mmodho",
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   640,
+   960,
+   1280
+  ]
+ },
+ "yt/5j7zN_EsIaY.jpg": {
+  "slug": "yt-5j7zn-esiay",
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   640,
+   960,
+   1280
+  ]
+ },
+ "yt/8JsYj3YoxXg.jpg": {
+  "slug": "yt-8jsyj3yoxxg",
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   640,
+   960,
+   1280
+  ]
+ },
+ "yt/hKTf4vDOjnE.jpg": {
+  "slug": "yt-hktf4vdojne",
+  "w": 1280,
+  "h": 579,
+  "widths": [
+   640,
+   960,
+   1280
+  ]
+ },
+ "yt/iPdPGvGT3S8.jpg": {
+  "slug": "yt-ipdpgvgt3s8",
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   640,
+   960,
+   1280
+  ]
+ },
+ "yt/jQ05W0gJoxw.jpg": {
+  "slug": "yt-jq05w0gjoxw",
+  "w": 1280,
+  "h": 578,
+  "widths": [
+   640,
+   960,
+   1280
+  ]
+ },
+ "yt/jZmoNtU7DnA.jpg": {
+  "slug": "yt-jzmontu7dna",
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   640,
+   960,
+   1280
+  ]
+ },
+ "yt/oJ2DzrsQs6o.jpg": {
+  "slug": "yt-oj2dzrsqs6o",
+  "w": 1280,
+  "h": 578,
+  "widths": [
+   640,
+   960,
+   1280
+  ]
+ },
+ "yt/OMskj5vWGdw.jpg": {
+  "slug": "yt-omskj5vwgdw",
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   640,
+   960,
+   1280
+  ]
+ },
+ "yt/PmdEATRDIuM.jpg": {
+  "slug": "yt-pmdeatrdium",
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   640,
+   960,
+   1280
+  ]
+ },
+ "yt/rQAXccuL54E.jpg": {
+  "slug": "yt-rqaxccul54e",
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   640,
+   960,
+   1280
+  ]
+ },
+ "yt/TpnRfO-JGao.jpg": {
+  "slug": "yt-tpnrfo-jgao",
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   640,
+   960,
+   1280
+  ]
+ },
+ "yt/xaNYbCmdhHA.jpg": {
+  "slug": "yt-xanybcmdhha",
+  "w": 640,
+  "h": 358,
+  "widths": [
+   640
   ]
  }
 }

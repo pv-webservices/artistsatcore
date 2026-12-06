@@ -1,11 +1,11 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
-  initSmooth, initHeader, initDropdown, initDrawer, initAnchors, scrollToHashOnLoad,
+  initSmooth, initHeader, initDrawer, initAnchors, scrollToHashOnLoad,
 } from './core.js';
-import { initVideoModal, initLightbox, initLazyIframes } from './media.js';
+import { initVideoModal, initInlinePlayer, initLightbox } from './media.js';
 import { initHero } from './hero.js';
-import { initReveals, initCounters, initParallax, initServiceIndex } from './scroll.js';
+import { initReveals, initParallax } from './scroll.js';
 import { initFaq, initFilters, initSelect, initForm } from './ui.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -15,16 +15,13 @@ const mm = gsap.matchMedia();
 
 initSmooth(gsap, ScrollTrigger);
 initHeader();
-initDropdown();
 initDrawer();
 initAnchors();
 initVideoModal();
+initInlinePlayer();
 initLightbox();
-initLazyIframes();
 initHero();
 initParallax(gsap, mm);
-initCounters();
-initServiceIndex();
 initFaq(ScrollTrigger);
 initFilters(ScrollTrigger);
 initSelect();

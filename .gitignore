@@ -4,3 +4,6 @@ dist/
 .env.*
 !.env.example
 assets-src/generated/*.png.tmp
+
+# Generated per-film pages (src/build/film-entries.mjs)
+our-work/*/

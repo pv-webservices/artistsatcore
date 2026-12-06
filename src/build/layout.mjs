@@ -1,8 +1,8 @@
-/** Site chrome: <head>, header + drawer, footer, floating actions and global overlays. */
-import { SITE, NAV, SERVICES, FAQS } from './site-data.mjs';
+/** Site chrome: <head>, header + drawer, footer, floating WhatsApp and global overlays. */
+import { SITE, NAV, FAQS, QUOTE_HREF } from './site-data.mjs';
 import { esc, ICONS, btn, socialIcon, pad } from './ui.mjs';
 
-const FONTS = 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300..800&display=swap';
+const FONTS = 'https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Work+Sans:wght@400;500;600&display=swap';
 
 function localBusinessLd() {
   return {
@@ -12,10 +12,10 @@ function localBusinessLd() {
     url: SITE.url,
     image: `${SITE.url}/og-image.jpg`,
     logo: `${SITE.url}/media/logo.png`,
-    description:
-      'Video production house in Gurgaon for corporate films, ad films, animation and AI videos.',
+    description: 'Gurgaon film company making documentaries, brand films and ad films made end to end with AI.',
     telephone: '+91 98107 36701',
     email: SITE.emails[0],
+    founder: [{ '@type': 'Person', name: 'Richa Arora' }, { '@type': 'Person', name: 'Dheeraj Piplani' }],
     address: {
       '@type': 'PostalAddress',
       streetAddress: SITE.address.line,
@@ -37,86 +37,60 @@ function faqLd(items) {
   };
 }
 
-export function head({ title, desc, path = '/', faq = false, noindex = false }) {
+export function head({ title, desc, path = '/', faq = false, noindex = false, image = '/og-image.jpg', ld = null }) {
   const url = SITE.url + path;
-  const ld = [localBusinessLd()];
-  if (faq) ld.push(faqLd(faq === true ? FAQS : faq));
+  const graph = [localBusinessLd()];
+  if (faq) graph.push(faqLd(faq === true ? FAQS : faq));
+  if (ld) graph.push(ld);
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 ${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
 <link rel="canonical" href="${url}">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#faf8f5">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${SITE.name}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE.url}/og-image.jpg">
+<meta property="og:image" content="${image.startsWith('http') ? image : SITE.url + image}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://i.ytimg.com">
 <link rel="stylesheet" href="${FONTS}">
-<style>html{background:#0a0a0a;color:#f4f2ee;color-scheme:dark}body{margin:0;background:#0a0a0a}svg:not([width]){width:1em;height:1em}</style>
+<style>html{background:#faf8f5;color:#111;color-scheme:light}body{margin:0;background:#faf8f5}svg:not([width]){width:1em;height:1em}</style>
 <link rel="stylesheet" href="/src/styles/main.css">
 <script>document.documentElement.classList.add('js');setTimeout(function(){var h=document.documentElement;if(!h.classList.contains('is-ready'))h.classList.add('no-anim','is-ready')},4000);</script>
-<script type="application/ld+json">${JSON.stringify(ld.length === 1 ? ld[0] : ld)}</script>`;
+<script type="application/ld+json">${JSON.stringify(graph.length === 1 ? graph[0] : graph)}</script>`;
 }
 
+/** Placeholder mark (final logo files to follow): white over film, ink everywhere else. */
 const logo = (cls = '') =>
-  `<a href="/" class="logo ${cls}" aria-label="Artists at Core Films — home"><img src="/media/logo.webp" width="360" height="205" alt="Artists at Core Films"></a>`;
+  `<a href="/" class="logo ${cls}" aria-label="Artists at Core Films, home"><img class="logo__ink" src="/media/logo-ink.webp" width="360" height="205" alt="Artists at Core Films"><img class="logo__light" src="/media/logo.webp" width="360" height="205" alt="" aria-hidden="true"></a>`;
 
-const wordmark = (cls = '') =>
-  `<a href="/" class="wordmark ${cls}" aria-label="Artists at Core Films — home"><span>Artists at Core</span></a>`;
+const isCurrent = (href, current) => (href === '/' ? current === '/' : current.startsWith(href));
 
-function servicesMenu() {
-  return SERVICES.map(
-    (s, i) =>
-      `<li><a href="/services/#${s.slug}"><span class="dd__num">${pad(i + 1)}</span><span class="dd__title">${s.title}</span>${s.isNew ? '<span class="tag-new">New</span>' : ''}</a></li>`,
+/** @param {{current?: string, overMedia?: boolean}} opts overMedia: the page opens on full-bleed film (home). */
+export function header({ current = '/', overMedia = false } = {}) {
+  const aria = (href) => (isCurrent(href, current) ? ' aria-current="page"' : '');
+  const desktop = NAV.map((n) => `<li><a class="nav__link" href="${n.href}"${aria(n.href)}>${n.label}</a></li>`).join('');
+  const mobile = NAV.map(
+    (n, i) => `<li><a class="drawer__link" href="${n.href}"${aria(n.href)}><span class="drawer__num">${pad(i + 1)}</span>${n.label}</a></li>`,
   ).join('');
-}
-
-export function header({ current = '/' } = {}) {
-  const isActive = (href) => (href === current ? ' aria-current="page"' : '');
-  const desktop = NAV.map((n) => {
-    if (!n.dropdown) return `<li><a class="nav__link" href="${n.href}"${isActive(n.href)}>${n.label}</a></li>`;
-    return `<li class="nav__item--dd" data-dropdown>
-      <div class="nav__dd-trigger">
-        <a class="nav__link" href="${n.href}"${isActive(n.href)}>${n.label}</a>
-        <button class="nav__chev" type="button" aria-expanded="false" aria-controls="dd-services" aria-label="Show services">${ICONS.chevron}</button>
-      </div>
-      <div class="dd" id="dd-services">
-        <p class="eyebrow eyebrow--plain">Our services</p>
-        <ul class="dd__list">${servicesMenu()}</ul>
-        <a class="dd__all" href="/services/">All services ${ICONS.arrowUp}</a>
-      </div>
-    </li>`;
-  }).join('');
-
-  const mobile = NAV.map((n, i) => {
-    if (!n.dropdown)
-      return `<li><a class="drawer__link" href="${n.href}"${isActive(n.href)}><span class="drawer__num">${pad(i + 1)}</span>${n.label}</a></li>`;
-    return `<li class="drawer__group">
-      <div class="drawer__row">
-        <a class="drawer__link" href="${n.href}"${isActive(n.href)}><span class="drawer__num">${pad(i + 1)}</span>${n.label}</a>
-        <button class="drawer__toggle" type="button" aria-expanded="false" aria-controls="drawer-services" aria-label="Show services">${ICONS.chevron}</button>
-      </div>
-      <ul class="drawer__sub" id="drawer-services" hidden>${SERVICES.map((s) => `<li><a href="/services/#${s.slug}">${s.title}${s.isNew ? ' <span class="tag-new">New</span>' : ''}</a></li>`).join('')}</ul>
-    </li>`;
-  }).join('');
 
   return `<a class="skip" href="#main">Skip to content</a>
-<header class="site-header" data-header>
+<header class="site-header${overMedia ? ' site-header--over' : ''}" data-header>
   <div class="site-header__inner">
     ${logo('site-header__logo')}
     <nav class="nav" aria-label="Main">
       <ul class="nav__list">${desktop}</ul>
     </nav>
     <div class="site-header__actions">
-      ${btn('Start a project', '/contact-us/', { variant: 'outline', cls: 'btn--sm site-header__cta' })}
+      ${btn('Get a quote', QUOTE_HREF, { variant: 'accent', icon: '', cls: 'btn--sm site-header__cta' })}
       <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu" data-burger>
         <span class="burger__lines" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
@@ -131,12 +105,12 @@ export function header({ current = '/' } = {}) {
   </div>
   <nav aria-label="Mobile"><ul class="drawer__list">${mobile}</ul></nav>
   <div class="drawer__foot">
-    ${btn('Start a project', '/contact-us/', { variant: 'solid', cls: 'btn--block' })}
+    ${btn('Get a quote', QUOTE_HREF, { variant: 'accent', cls: 'btn--block' })}
+    ${btn('WhatsApp us', SITE.whatsapp, { variant: 'outline', icon: 'whatsapp', cls: 'btn--block', attrs: 'target="_blank" rel="noopener"' })}
     <div class="drawer__contact">
       ${SITE.phones.map((p) => `<a href="${p.href}">${ICONS.phone}<span>${p.label}</span></a>`).join('')}
-      <a href="mailto:${SITE.emails[0]}">${ICONS.mail}<span>${SITE.emails[0]}</span></a>
+      ${SITE.emails.map((e) => `<a href="mailto:${e}">${ICONS.mail}<span>${e}</span></a>`).join('')}
     </div>
-    <div class="social">${SITE.social.map((s) => `<a href="${s.href}" target="_blank" rel="noopener" aria-label="${s.label}">${socialIcon(s.label)}</a>`).join('')}</div>
   </div>
 </aside>`;
 }
@@ -146,9 +120,8 @@ export function footer() {
   return `<footer class="site-footer">
   <div class="wrap site-footer__top">
     <div class="site-footer__brand">
-      <img src="/media/logo.webp" width="360" height="205" alt="Artists at Core Films" class="site-footer__logo" loading="lazy">
-      <p class="site-footer__tag">You narrate. <span class="dim">We create.</span></p>
-      <p class="site-footer__blurb">Video production house in Gurgaon, serving brands and agencies across Delhi NCR and India.</p>
+      <a href="/" class="site-footer__logo" aria-label="Artists at Core Films, home"><img src="/media/logo-ink.webp" width="360" height="205" alt="Artists at Core Films" loading="lazy"></a>
+      <p class="site-footer__tag">${SITE.tagline}</p>
     </div>
     <div class="site-footer__cols">
       <div><h2 class="site-footer__h">Studio</h2><address><a href="${SITE.address.map}" target="_blank" rel="noopener">${SITE.address.line},<br>${SITE.address.city} ${SITE.address.postcode}</a></address></div>
@@ -157,7 +130,6 @@ export function footer() {
     </div>
   </div>
   <div class="wrap site-footer__bar">
-    ${wordmark('site-footer__wordmark')}
     <ul class="site-footer__nav">${navLinks}</ul>
     <div class="social">${SITE.social.map((s) => `<a href="${s.href}" target="_blank" rel="noopener" aria-label="${s.label}">${socialIcon(s.label)}</a>`).join('')}</div>
   </div>
@@ -169,15 +141,17 @@ export function footer() {
 }
 
 export function globals() {
-  return `<dialog class="vmodal" data-vmodal aria-label="Video player">
-  <button class="vmodal__close" type="button" data-vmodal-close aria-label="Close video">${ICONS.close}</button>
+  return `<a class="wa-fab" href="${SITE.whatsapp}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">${ICONS.whatsapp}</a>
+<dialog class="vmodal" data-vmodal aria-label="Film player">
+  <button class="vmodal__close" type="button" data-vmodal-close aria-label="Close film">${ICONS.close}</button>
   <div class="vmodal__frame" data-vmodal-frame></div>
+  <p class="vmodal__cap" data-vmodal-cap></p>
 </dialog>
-<dialog class="lightbox" data-lightbox aria-label="Image viewer">
+<dialog class="lightbox" data-lightbox aria-label="Photo viewer">
   <button class="lightbox__close" type="button" data-lb-close aria-label="Close">${ICONS.close}</button>
-  <button class="lightbox__nav lightbox__nav--prev" type="button" data-lb-prev aria-label="Previous image">${ICONS.arrow}</button>
+  <button class="lightbox__nav lightbox__nav--prev" type="button" data-lb-prev aria-label="Previous photo">${ICONS.arrow}</button>
   <figure class="lightbox__fig"><img alt="" data-lb-img><figcaption data-lb-cap></figcaption></figure>
-  <button class="lightbox__nav lightbox__nav--next" type="button" data-lb-next aria-label="Next image">${ICONS.arrow}</button>
+  <button class="lightbox__nav lightbox__nav--next" type="button" data-lb-next aria-label="Next photo">${ICONS.arrow}</button>
   <p class="lightbox__count" data-lb-count></p>
 </dialog>`;
 }

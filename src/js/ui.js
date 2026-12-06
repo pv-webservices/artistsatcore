@@ -26,27 +26,56 @@ export function initFaq(ScrollTrigger) {
   });
 }
 
+/**
+ * Our Work filters. Cards stay in their groups (AI, Non-fiction, Brand films, Archive); a filter hides
+ * cards outside it and any group left empty. The AI Studio panel shows under All and AI only.
+ * The choice is kept in the URL (?filter=ai) so the home page's AI Studio tile can link straight to it.
+ */
 export function initFilters(ScrollTrigger) {
   const bar = qs('[data-filters]');
   const grid = qs('[data-work-grid]');
   if (!bar || !grid) return;
-  const cards = qsa('.pcard', grid);
-  bar.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-filter]');
-    if (!btn) return;
-    const key = btn.dataset.filter;
-    qsa('[data-filter]', bar).forEach((b) => {
-      const on = b === btn;
+  const buttons = qsa('[data-filter]', bar);
+  const groups = qsa('[data-wgroup]', grid);
+  const aiPanel = qs('[data-ai-panel]');
+  const keys = new Set(buttons.map((b) => b.dataset.filter));
+
+  const apply = (wanted, { updateUrl = true } = {}) => {
+    const key = keys.has(wanted) ? wanted : 'all';
+    buttons.forEach((b) => {
+      const on = b.dataset.filter === key;
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-pressed', String(on));
     });
-    cards.forEach((c) => {
-      const show = key === 'all' || c.dataset.cat === key;
-      c.classList.toggle('is-hidden', !show);
-      c.classList.toggle('pcard--wide', show && key === 'all' && cards.indexOf(c) % 3 === 0);
+    groups.forEach((g) => {
+      let shown = 0;
+      qsa('.fcard', g).forEach((c) => {
+        const show = key === 'all' || c.dataset.cats.split(' ').includes(key);
+        c.classList.toggle('is-hidden', !show);
+        if (show) {
+          shown += 1;
+          c.classList.add('is-in');
+        }
+      });
+      g.hidden = shown === 0;
+      const count = qs('[data-wgroup-count]', g);
+      if (count) count.textContent = String(shown);
     });
+    if (aiPanel) aiPanel.hidden = !(key === 'ai' || key === 'all');
+    if (updateUrl) {
+      const url = new URL(location.href);
+      if (key === 'all') url.searchParams.delete('filter');
+      else url.searchParams.set('filter', key);
+      history.replaceState(null, '', url);
+    }
     refresh(ScrollTrigger);
+  };
+
+  bar.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-filter]');
+    if (btn) apply(btn.dataset.filter);
   });
+  apply(new URLSearchParams(location.search).get('filter') || 'all', { updateUrl: false });
 }
 
 /** Accessible custom listbox that matches the site theme (native popups can't be styled). */
@@ -56,6 +85,7 @@ export function initSelect() {
     const list = qs('[data-select-list]', root);
     const input = qs('[data-select-input]', root);
     const valueEl = qs('[data-select-value]', root);
+    const placeholder = valueEl.textContent;
     const opts = qsa('[role="option"]', list);
     let active = -1;
 
@@ -82,7 +112,6 @@ export function initSelect() {
       input.value = opts[i].dataset.value;
       valueEl.textContent = opts[i].textContent.replace('✓', '').trim();
       valueEl.classList.remove('is-placeholder');
-      root.classList.remove('is-invalid');
       close();
     };
 
@@ -104,23 +133,30 @@ export function initSelect() {
       o.addEventListener('mousemove', () => { if (active !== i) setActive(i); });
     });
     document.addEventListener('pointerdown', (e) => { if (!root.contains(e.target) && !list.hidden) close(false); });
-
-    const preset = new URLSearchParams(location.search).get('service');
-    const idx = opts.findIndex((o) => o.dataset.value === preset);
-    if (idx >= 0) { choose(idx); list.hidden = true; }
+    root.closest('form')?.addEventListener('reset', () => {
+      input.value = '';
+      valueEl.textContent = placeholder;
+      valueEl.classList.add('is-placeholder');
+      opts.forEach((o) => o.setAttribute('aria-selected', 'false'));
+    });
   });
 }
 
 const RULES = {
   name: (v) => (v.trim().length >= 2 ? '' : 'Please enter your name.'),
   email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Please enter a valid email address.'),
-  phone: (v) => (/^[0-9+()\-\s]{7,20}$/.test(v.trim()) && v.replace(/\D/g, '').length >= 7 ? '' : 'Please enter a valid phone number.'),
-  message: (v) => (v.trim().length >= 10 ? '' : 'Tell us a little about the project (at least 10 characters).'),
+  phone: (v) => (!v.trim() || (/^[0-9+()\-\s]{7,20}$/.test(v.trim()) && v.replace(/\D/g, '').length >= 7) ? '' : 'Please enter a valid phone number.'),
+  message: (v) => (v.trim().length >= 10 ? '' : 'Tell us a little about the story (at least 10 characters).'),
 };
 
+const MAKING_LABELS = { ai: 'AI', 'non-fiction': 'Non-fiction', 'brand-film': 'Brand film', other: 'Other' };
+
 function mailtoFallback(data) {
-  const body = `Name: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone}\nService: ${data.service || '-'}\n\n${data.message}`;
-  return `mailto:dheeraj@artistsatcore.com?cc=richa@artistsatcore.com&subject=${encodeURIComponent('Video enquiry from the website')}&body=${encodeURIComponent(body)}`;
+  const body = [
+    `Name: ${data.name}`, `Company: ${data.company || '-'}`, `Email: ${data.email}`, `Phone: ${data.phone || '-'}`,
+    `Making: ${MAKING_LABELS[data.making] || '-'}`, `Timeline: ${data.timeline || '-'}`, '', data.message,
+  ].join('\n');
+  return `mailto:dheeraj@artistsatcore.com?cc=richa@artistsatcore.com&subject=${encodeURIComponent('A story to tell: enquiry from the website')}&body=${encodeURIComponent(body)}`;
 }
 
 export function initForm() {
@@ -128,6 +164,7 @@ export function initForm() {
   if (!form) return;
   const status = qs('[data-form-status]', form);
   const submit = qs('[data-submit]', form);
+  const choice = qs('[data-choice]', form);
 
   const validateField = (input) => {
     const rule = RULES[input.name];
@@ -139,7 +176,16 @@ export function initForm() {
     input.setAttribute('aria-invalid', String(!!msg));
     return !msg;
   };
+  const validateChoice = () => {
+    if (!choice) return true;
+    const ok = !!qs('input:checked', choice);
+    choice.classList.toggle('is-invalid', !ok);
+    qs('.field__err', choice).textContent = ok ? '' : 'Please choose what you are making.';
+    return ok;
+  };
+
   qsa('input, textarea', form).forEach((el) => {
+    if (el.type === 'radio') { el.addEventListener('change', validateChoice); return; }
     el.addEventListener('blur', () => { if (el.value) validateField(el); });
     el.addEventListener('input', () => { if (el.closest('.field')?.classList.contains('is-invalid')) validateField(el); });
   });
@@ -147,8 +193,12 @@ export function initForm() {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const fields = qsa('input[name], textarea[name]', form).filter((el) => RULES[el.name]);
-    const ok = fields.map(validateField).every(Boolean);
-    if (!ok) { fields.find((f) => f.getAttribute('aria-invalid') === 'true')?.focus(); return; }
+    const fieldsOk = fields.map(validateField).every(Boolean);
+    const choiceOk = validateChoice();
+    if (!fieldsOk || !choiceOk) {
+      (fields.find((f) => f.getAttribute('aria-invalid') === 'true') || qs('input', choice))?.focus();
+      return;
+    }
 
     const data = Object.fromEntries(new FormData(form).entries());
     submit.setAttribute('data-loading', '');
@@ -161,12 +211,13 @@ export function initForm() {
       const json = await res.json().catch(() => null);
       if (!res.ok || !json?.ok) throw new Error(json?.error || 'unavailable');
       form.reset();
-      status.innerHTML = `<p class="ok">Thank you, ${data.name.split(' ')[0].replace(/[<>&"]/g, '')}. Your brief is with us and we will be in touch shortly.</p>`;
+      const first = data.name.split(' ')[0].replace(/[<>&"]/g, '');
+      status.innerHTML = `<p class="ok">Thank you, ${first}. Your story is with us and we will be in touch within one working day.</p>`;
     } catch {
       status.innerHTML = `<p class="err">We couldn't send your message just now. Please <a href="${mailtoFallback(data)}">email it to us instead</a> or call <a href="tel:+919810736701">+91 98107 36701</a>.</p>`;
     } finally {
       submit.removeAttribute('data-loading');
-      qs('.btn__label', submit).textContent = 'Send enquiry';
+      qs('.btn__label', submit).textContent = 'Send';
     }
   });
 }

@@ -8,6 +8,15 @@ ErrorDocument 404 /404.html
   # Force HTTPS
   RewriteCond %{HTTPS} off
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Sitemap (Dec 2026 brief): Home, Our Work, Clients, About Us, Contact.
+  # Old pages fold into Our Work (as filters) and About Us. Query strings are replaced, not appended.
+  RewriteRule ^services/?$ /our-work/? [L,R=301]
+  RewriteRule ^ai-video-production-gurgaon/?$ /our-work/?filter=ai [L,R=301]
+  RewriteRule ^(government|government-work|government-films)/?$ /our-work/?filter=gov [L,R=301,NC]
+  RewriteRule ^(branded-content|brand-films)/?$ /our-work/?filter=brand [L,R=301,NC]
+  RewriteRule ^gallery/?$ /about-us/#behind-the-scenes [L,R=301,NE]
+  RewriteRule ^production-house-gurgaon/?$ /? [L,R=301]
 </IfModule>
 
 <IfModule mod_headers.c>

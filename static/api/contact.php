@@ -34,7 +34,7 @@ if (!is_array($data)) {
 }
 
 // Honeypot: bots fill hidden fields. Pretend success.
-if (!empty($data['company'])) {
+if (!empty($data['website'])) {
     respond(200, ['ok' => true]);
 }
 
@@ -45,18 +45,24 @@ $clean = static function ($v, int $max): string {
 };
 $oneLine = static fn(string $v): string => str_replace(["\r", "\n"], ' ', $v);
 
-$name    = $oneLine($clean($data['name'] ?? '', 100));
-$email   = $oneLine($clean($data['email'] ?? '', 150));
-$phone   = $oneLine($clean($data['phone'] ?? '', 20));
-$service = $oneLine($clean($data['service'] ?? '', 60));
-$message = $clean($data['message'] ?? '', 3000);
+$making_options = ['ai' => 'AI', 'non-fiction' => 'Non-fiction', 'brand-film' => 'Brand film', 'other' => 'Other'];
+$timeline_options = ['As soon as possible', 'Within a month', 'One to three months', 'Later this year', 'Not sure yet'];
+
+$name     = $oneLine($clean($data['name'] ?? '', 100));
+$company  = $oneLine($clean($data['company'] ?? '', 120));
+$email    = $oneLine($clean($data['email'] ?? '', 150));
+$phone    = $oneLine($clean($data['phone'] ?? '', 20));
+$making   = $oneLine($clean($data['making'] ?? '', 20));
+$timeline = $oneLine($clean($data['timeline'] ?? '', 40));
+$message  = $clean($data['message'] ?? '', 3000);
 
 $errors = [];
 if (mb_strlen($name) < 2) $errors['name'] = 'Please enter your name.';
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors['email'] = 'Please enter a valid email address.';
-if (!preg_match('/^[0-9+()\-\s]{7,20}$/', $phone)) $errors['phone'] = 'Please enter a valid phone number.';
-if (mb_strlen($message) < 10) $errors['message'] = 'Please tell us a little more about the project.';
-if ($service !== '' && !preg_match('/^[a-z0-9\-]{2,60}$/', $service)) $service = '';
+if ($phone !== '' && !preg_match('/^[0-9+()\-\s]{7,20}$/', $phone)) $errors['phone'] = 'Please enter a valid phone number.';
+if (!isset($making_options[$making])) $errors['making'] = 'Please choose what you are making.';
+if (mb_strlen($message) < 10) $errors['message'] = 'Please tell us a little more about the story.';
+if (!in_array($timeline, $timeline_options, true)) $timeline = '';
 if ($errors) {
     respond(422, ['ok' => false, 'error' => 'Please check the highlighted fields.', 'fields' => $errors]);
 }
@@ -78,12 +84,15 @@ $hits[] = $now;
 $to   = getenv('AAC_MAIL_TO') ?: 'dheeraj@artistsatcore.com, richa@artistsatcore.com';
 $from = getenv('AAC_MAIL_FROM') ?: 'website@artistsatcore.com';
 
-$subject = 'New enquiry: ' . $name . ($service ? " ({$service})" : '');
+$making_label = $making_options[$making];
+$subject = 'New enquiry: ' . $name . ($company !== '' ? ", {$company}" : '') . " ({$making_label})";
 $body = "New enquiry from artistsatcore.com\n\n"
-      . "Name:    {$name}\n"
-      . "Email:   {$email}\n"
-      . "Phone:   {$phone}\n"
-      . 'Service: ' . ($service ?: '-') . "\n\n"
+      . "Name:     {$name}\n"
+      . 'Company:  ' . ($company ?: '-') . "\n"
+      . "Email:    {$email}\n"
+      . 'Phone:    ' . ($phone ?: '-') . "\n"
+      . "Making:   {$making_label}\n"
+      . 'Timeline: ' . ($timeline ?: '-') . "\n\n"
       . "Message:\n{$message}\n\n"
       . '-- Sent ' . gmdate('Y-m-d H:i') . " UTC\n";
 

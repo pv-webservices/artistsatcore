@@ -1,60 +1,58 @@
 /* ==========================================================================
    Design tokens — Artists at Core Films
-   Cinematic monochrome: near-black surfaces, warm white type, graded imagery.
-   Type: Plus Jakarta Sans — tight geometric display weights, open text sizes.
+   The brief: white or off-white backgrounds, black type, one accent colour.
+   Video first, large confident headings, very little body text.
+   Type: DM Serif Display for headings, Work Sans for everything else.
+   Images are shown as they are: no grading, no vignettes, no blur.
    ========================================================================== */
 :root {
   /* Surfaces */
-  --black: #050505;
-  --ink: #0a0a0a;
-  --ink-2: #101010;
-  --ink-3: #171717;
-  --ink-4: #222;
+  --bg: #faf8f5;
+  --paper: #ffffff;
+  --surface: #f2eee8;
+  --film: #0b0b0b; /* behind video and stills before they load */
 
-  /* Type colours */
-  --white: #f4f2ee;
-  --grey-1: #c9c6c0;
-  --grey-2: #8e8b86;
-  --grey-3: #5f5d59;
+  /* Type */
+  --ink: #111111;
+  --ink-2: #3b3936;
+  --grey: #6b6762;
+  --grey-2: #9b968f;
 
-  /* A single warm note, taken from the golden-hour light in the films */
-  --warm: #d9b98a;
+  /* The one accent colour */
+  --accent: #a63d40;
+  --accent-deep: #8a2f33;
+  --on-accent: #ffffff;
   --wa: #25d366;
 
-  --line: rgba(244, 242, 238, 0.1);
-  --line-2: rgba(244, 242, 238, 0.2);
+  --line: rgba(17, 17, 17, 0.12);
+  --line-2: rgba(17, 17, 17, 0.26);
 
-  --font: 'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --sans: 'Work Sans', 'Helvetica Neue', Arial, sans-serif;
 
   /* Fluid type scale */
-  --fs-hero: clamp(2.6rem, 6.4vw, 6.6rem);
-  --fs-h1: clamp(2.5rem, 5.6vw, 5.6rem);
-  --fs-h2: clamp(2rem, 3.6vw, 3.5rem);
-  --fs-h3: clamp(1.25rem, 1.6vw, 1.6rem);
-  --fs-lead: clamp(1.02rem, 1.15vw, 1.2rem);
-  --fs-body: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+  --fs-hero: clamp(2.5rem, 6.2vw, 6.4rem);
+  --fs-h1: clamp(2.6rem, 6vw, 6rem);
+  --fs-h2: clamp(2rem, 3.8vw, 3.7rem);
+  --fs-h3: clamp(1.3rem, 1.7vw, 1.7rem);
+  --fs-lead: clamp(1.05rem, 1.2vw, 1.25rem);
+  --fs-body: clamp(0.97rem, 0.93rem + 0.15vw, 1.04rem);
   --fs-small: 0.875rem;
-  --fs-eyebrow: 0.6875rem;
+  --fs-eyebrow: 0.72rem;
 
   /* Layout */
-  --gutter: clamp(1.25rem, 4.2vw, 4.5rem);
-  --maxw: 1680px;
-  --section-y: clamp(4.5rem, 9vw, 8.5rem);
-  --header-h: 84px;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --maxw: 1600px;
+  --section-y: clamp(4rem, 8vw, 7.5rem);
+  --header-h: 80px;
   --radius: 2px;
-  --radius-m: 6px;
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-fast: 0.25s;
-  --dur: 0.6s;
-
-  /* The house grade applied to stills; hover restores the original */
-  --grade: saturate(0.72) contrast(1.06) brightness(0.86);
-  --grade-hover: saturate(1) contrast(1.02) brightness(0.95);
 }
 
 @media (max-width: 1023px) {
-  :root { --header-h: 68px; }
+  :root { --header-h: 66px; }
 }

@@ -1,13 +1,14 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 import templates, { devContactApi } from './src/build/vite-plugin-templates.mjs';
+import { writeFilmEntries } from './src/build/film-entries.mjs';
 
+const root = import.meta.dirname;
 const pages = {
   home: 'index.html',
   work: 'our-work/index.html',
-  services: 'services/index.html',
-  ai: 'ai-video-production-gurgaon/index.html',
-  gallery: 'gallery/index.html',
+  clients: 'clients/index.html',
+  about: 'about-us/index.html',
   contact: 'contact-us/index.html',
   notFound: '404.html',
 };
@@ -21,7 +22,10 @@ export default defineConfig({
     emptyOutDir: true,
     cssMinify: true,
     rollupOptions: {
-      input: Object.fromEntries(Object.entries(pages).map(([k, v]) => [k, resolve(import.meta.dirname, v)])),
+      input: {
+        ...Object.fromEntries(Object.entries(pages).map(([k, v]) => [k, resolve(root, v)])),
+        ...writeFilmEntries(root),
+      },
     },
   },
 });

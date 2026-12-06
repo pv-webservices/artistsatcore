@@ -22,7 +22,11 @@ export function img(name, { alt = '', sizes = '100vw', cls = '', eager = false, 
   const m = media()[name];
   if (!m) throw new Error(`Image not optimized: ${name}. Add it to scripts/media-sources.mjs and run npm run images:optimize.`);
   if (m.logo) {
-    return `<img src="/media/${m.slug}.webp" width="${m.w}" height="${m.h}" alt="${esc(alt)}" loading="lazy" decoding="async"${cls ? ` class="${cls}"` : ''}${attrs ? ' ' + attrs : ''}>`;
+    // Same optical size for every mark: wide wordmarks get more width, square badges more height,
+    // so they carry roughly the same visual weight (width = base x aspect^0.55).
+    const ar = m.w / m.h;
+    const k = Math.min(ar ** 0.55, 3.2).toFixed(3);
+    return `<img src="/media/${m.slug}.webp" width="${m.w}" height="${m.h}" alt="${esc(alt)}" loading="lazy" decoding="async" style="--k:${k}"${cls ? ` class="${cls}"` : ''}${attrs ? ' ' + attrs : ''}>`;
   }
   const srcset = m.widths.map((w) => `/media/${m.slug}-${w}.webp ${w}w`).join(', ');
   const fallback = m.widths[Math.min(1, m.widths.length - 1)];
@@ -54,8 +58,11 @@ export const ICONS = {
 
 export const socialIcon = (label) => ICONS[label.toLowerCase()] || '';
 
+/** "1:54 · 2026" style meta line parts, skipping anything not confirmed yet. */
+export const filmMeta = (f) => [f.format, f.duration, f.year].filter(Boolean);
+
 /**
- * Button: solid (white), outline, or text link. Rectangular, small caps label, trailing icon.
+ * Button: solid (ink), outline, accent, or text link. Rectangular, small caps label, trailing icon.
  * Pass `button: true` to render a <button> (e.g. for showreel triggers).
  */
 export function btn(label, href, { variant = 'solid', icon = 'arrowUp', attrs = '', cls = '', button = false } = {}) {

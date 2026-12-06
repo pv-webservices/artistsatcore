@@ -2,10 +2,11 @@
 /**
  * Converts the client's original assets (public/) and AI masters (assets-src/generated/)
  * into responsive WebP files in static/media, and writes src/data/media.json for the templates.
- * - Film stills: letterbox bars are detected and trimmed automatically.
- * - Logos: kept as alpha WebP, trimmed to content.
+ * - Film stills: letterbox bars are detected and trimmed automatically. No grading is applied.
+ * - Logos: recoloured to one ink colour, kept as alpha WebP, trimmed to content.
+ * - Files in static/media that no source produces any more are removed.
  */
-import { mkdir, writeFile, readdir } from 'node:fs/promises';
+import { mkdir, writeFile, readdir, rm } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 import { MEDIA_SOURCES } from './media-sources.mjs';
@@ -13,6 +14,7 @@ import { MEDIA_SOURCES } from './media-sources.mjs';
 const ROOT = path.resolve('.');
 const OUT = path.join(ROOT, 'static', 'media');
 const MANIFEST = path.join(ROOT, 'src', 'data', 'media.json');
+const INK = [17, 17, 17];
 
 const slug = (name) =>
   name.toLowerCase().replace(/\.(png|jpe?g|webp)$/, (m) => (m === '.png' ? '-p' : m === '.jpeg' ? '-e' : ''))
@@ -37,7 +39,7 @@ async function letterboxCrop(img) {
   return { cutTop, cutBottom };
 }
 
-async function processPhoto(srcPath, name, { widths = [480, 960, 1600], trimBars = false, quality = 74 }) {
+async function processPhoto(srcPath, name, { widths = [480, 960, 1600], trimBars = false, quality = 78 }) {
   let img = sharp(srcPath, { failOn: 'none' }).rotate();
   const meta = await img.metadata();
   let { width, height } = meta;
@@ -54,20 +56,36 @@ async function processPhoto(srcPath, name, { widths = [480, 960, 1600], trimBars
   const outWidths = [...new Set(usable)].sort((a, b) => a - b);
   await Promise.all(
     outWidths.map((w) =>
-      img.clone().resize({ width: w, withoutEnlargement: true }).webp({ quality, effort: 5, smartSubsample: true })
+      img.clone().resize({ width: w, withoutEnlargement: true, kernel: 'lanczos3' })
+        .webp({ quality, effort: 5, smartSubsample: true })
         .toFile(path.join(OUT, `${s}-${w}.webp`)),
     ),
   );
   return { slug: s, w: width, h: height, widths: outWidths };
 }
 
-async function processLogo(srcPath, name, { width = 320 }) {
+/** Recolours a light-on-transparent mark to one solid ink colour, keeping its shape (alpha x brightness). */
+async function inkMark(input, rgb = INK) {
+  const { data, info } = await sharp(input).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const out = Buffer.alloc(data.length);
+  for (let i = 0; i < data.length; i += 4) {
+    const lum = (data[i] * 0.2126 + data[i + 1] * 0.7152 + data[i + 2] * 0.0722) / 255;
+    out[i] = rgb[0];
+    out[i + 1] = rgb[1];
+    out[i + 2] = rgb[2];
+    out[i + 3] = Math.round(data[i + 3] * lum);
+  }
+  return sharp(out, { raw: { width: info.width, height: info.height, channels: 4 } }).png().toBuffer();
+}
+
+async function processLogo(srcPath, name, { width = 480 }) {
   const s = slug(name);
-  const trimmedBuf = await sharp(srcPath).trim().png().toBuffer();
+  const inked = await inkMark(await sharp(srcPath).png().toBuffer());
+  const trimmedBuf = await sharp(inked).trim({ threshold: 1 }).png().toBuffer();
   const { width: tw } = await sharp(trimmedBuf).metadata();
   const outFile = path.join(OUT, `${s}.webp`);
   await sharp(trimmedBuf).resize({ width: Math.min(width, tw), withoutEnlargement: true })
-    .webp({ quality: 90, alphaQuality: 100 }).toFile(outFile);
+    .webp({ quality: 92, alphaQuality: 100 }).toFile(outFile);
   const { width: w, height: h } = await sharp(outFile).metadata();
   return { slug: s, w, h, widths: [w], logo: true };
 }
@@ -81,28 +99,35 @@ async function run() {
 
   const jobs = MEDIA_SOURCES.map(async (item) => {
     const isGen = item.generated;
-    const file = isGen ? `${item.name}.png` : item.name;
+    const file = isGen ? `${item.name}.png` : item.file || item.name;
     if (isGen && !generated.has(file)) {
       console.warn(`missing generated master: ${file}`);
       return;
     }
     const src = isGen ? path.join(genDir, file) : path.join(ROOT, 'public', file);
-    const entry = item.logo ? await processLogo(src, file, item) : await processPhoto(src, file, item);
-    manifest[item.name] = entry;
+    manifest[item.name] = item.logo ? await processLogo(src, item.name, item) : await processPhoto(src, file, item);
   });
   await Promise.all(jobs);
 
-  // Brand: logo + favicons from the client's own mark.
+  // Brand: the placeholder mark (final logo files are still to come) in white and in ink, plus favicons.
   const logoSrc = path.join(ROOT, 'public', 'A@c.png');
-  const trimmedLogo = await sharp(logoSrc).trim().toBuffer();
-  await sharp(trimmedLogo).resize({ width: 360 }).webp({ quality: 95, alphaQuality: 100 }).toFile(path.join(OUT, 'logo.webp'));
-  await sharp(trimmedLogo).resize({ width: 360 }).png().toFile(path.join(OUT, 'logo.png'));
+  const logo360 = await sharp(await sharp(logoSrc).trim().toBuffer()).resize({ width: 360 }).png().toBuffer();
+  await sharp(logo360).webp({ quality: 95, alphaQuality: 100 }).toFile(path.join(OUT, 'logo.webp'));
+  await sharp(logo360).png().toFile(path.join(OUT, 'logo.png'));
+  await sharp(await inkMark(logo360)).webp({ quality: 95, alphaQuality: 100 }).toFile(path.join(OUT, 'logo-ink.webp'));
   const fav = path.join(ROOT, 'public', '1.png');
   await sharp(fav).resize(32, 32, { fit: 'contain', background: '#000' }).png().toFile(path.join(ROOT, 'static', 'favicon-32.png'));
   await sharp(fav).resize(180, 180, { fit: 'contain', background: '#000' }).png().toFile(path.join(ROOT, 'static', 'apple-touch-icon.png'));
-  // Social share card from a real film still.
-  await sharp(path.join(ROOT, 'public', 'DLF-Emporio.png')).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 80 })
+  // Social share card from the showreel.
+  await sharp(path.join(ROOT, 'public', 'yt', 'hKTf4vDOjnE.jpg')).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 82 })
     .toFile(path.join(ROOT, 'static', 'og-image.jpg'));
+
+  // Drop outputs that no source produces any more, so stale files are not deployed.
+  const keep = new Set(['logo.webp', 'logo.png', 'logo-ink.webp']);
+  Object.values(manifest).forEach((m) => (m.logo ? [`${m.slug}.webp`] : m.widths.map((w) => `${m.slug}-${w}.webp`)).forEach((f) => keep.add(f)));
+  const stale = (await readdir(OUT)).filter((f) => !keep.has(f));
+  await Promise.all(stale.map((f) => rm(path.join(OUT, f))));
+  if (stale.length) console.log(`removed ${stale.length} stale files`);
 
   const sorted = Object.fromEntries(Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b)));
   await writeFile(MANIFEST, JSON.stringify(sorted, null, 1));

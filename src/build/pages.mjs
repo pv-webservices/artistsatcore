@@ -1,140 +1,169 @@
-/** Sections that belong to a single inner page. */
-import { SITE, PROJECTS, WORK_FILTERS, SERVICES, AI_USES, FAQS } from './site-data.mjs';
+/** Sections that belong to a single page, including the generated per-film pages. */
+import {
+  SITE, FILMS, WORK_FILTERS, WORK_GROUPS, AI_STUDIO, CLIENT_GROUPS, ABOUT, FOUNDERS, TEAM_PHOTOS, MAKING, TIMELINES,
+  filmBySlug,
+} from './site-data.mjs';
 import { BTS_PHOTOS } from '../../scripts/media-sources.mjs';
-import { img, largest, ICONS, btn, heading, eyebrow, pad, socialIcon } from './ui.mjs';
-import { projectCard, faq } from './sections.mjs';
+import { img, largest, esc, ICONS, btn, heading, eyebrow, socialIcon } from './ui.mjs';
+import { filmCard, filmHref, logoItem, ytHref, quoteBand } from './sections.mjs';
+import { head } from './layout.mjs';
 
-/* ---------- Our work ---------- */
-export function showreelFeature() {
-  return `<section class="reel" aria-label="Showreel">
-  <div class="wrap">
-    <a class="reel__card" href="https://www.youtube.com/watch?v=${SITE.showreel}" target="_blank" rel="noopener" data-video="${SITE.showreel}" aria-label="Play the Artists at Core showreel" data-reveal>
-      <div class="reel__media"><div data-parallax="8">${img('Gazi-Khan-Barna-1.png', { alt: 'Aerial still of a lake palace, featured in the Artists at Core showreel', sizes: '92vw' })}</div></div>
-      <div class="reel__ui">
-        <p class="eyebrow eyebrow--plain">Showreel · Artists at Core Films</p>
-        <p class="reel__title">Watch the reel</p>
-      </div>
-      <span class="reel__play" aria-hidden="true">${ICONS.play}</span>
-    </a>
-  </div>
-</section>`;
+/* ---------- Our Work ---------- */
+function aiStudio() {
+  return `<div class="aistudio" data-ai-panel>
+    <div class="aistudio__head">
+      ${eyebrow('AI Studio')}
+      ${heading(AI_STUDIO.headline, { cls: 'h2 aistudio__title' })}
+    </div>
+    <div class="aistudio__cols">
+      <div data-reveal><h3 class="aistudio__h">What we make</h3><ul class="aistudio__list">${AI_STUDIO.make.map((m) => `<li>${m}</li>`).join('')}</ul></div>
+      <div data-reveal><h3 class="aistudio__h">How it works</h3><ol class="aistudio__steps">${AI_STUDIO.steps.map((s, i) => `<li><span>${String(i + 1).padStart(2, '0')}</span>${s}</li>`).join('')}</ol></div>
+    </div>
+  </div>`;
 }
 
 export function workGrid() {
-  return `<section class="work section" aria-labelledby="pw-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>${eyebrow('Past works')}${heading('Selected films', { id: 'pw-h' })}</div>
-      <div class="filters" role="toolbar" aria-label="Filter films" data-filters data-reveal>${WORK_FILTERS.map(
+  const groups = WORK_GROUPS.map((g) => {
+    const films = FILMS.filter((f) => f.group === g.key);
+    return `<div class="wgroup" data-wgroup="${g.key}">
+      <h2 class="wgroup__h"><span>${g.title}</span><small data-wgroup-count>${films.length}</small></h2>
+      <div class="work__grid">${films.map((f) => filmCard(f, { group: g.key })).join('')}</div>
+    </div>`;
+  }).join('');
+  return `<section class="work" id="work" aria-label="Films">
+  <div class="filterbar" data-filterbar>
+    <div class="wrap">
+      <div class="filters" role="toolbar" aria-label="Filter films" data-filters>${WORK_FILTERS.map(
         (f, i) => `<button type="button" class="filter${i === 0 ? ' is-active' : ''}" data-filter="${f.key}" aria-pressed="${i === 0}">${f.label}</button>`,
       ).join('')}</div>
     </div>
-    <div class="work__grid" data-work-grid>${PROJECTS.map((p) =>
-      projectCard(p, { sizes: '(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 31vw' }),
-    ).join('')}</div>
+  </div>
+  <div class="wrap work__body">
+    ${aiStudio()}
+    <div data-work-grid>${groups}</div>
   </div>
 </section>`;
 }
 
-/* ---------- Services ---------- */
-export function serviceIndex() {
-  return `<nav class="sindex" aria-label="Services on this page">
-  <div class="wrap"><ul>${SERVICES.map((s, i) => `<li><a href="#${s.slug}"><span>${pad(i + 1)}</span>${s.title}${s.isNew ? ' <span class="tag-new">New</span>' : ''}</a></li>`).join('')}</ul></div>
-</nav>`;
+/* ---------- Film pages (one per film, generated from FILMS) ---------- */
+export function filmHead({ slug }) {
+  const f = filmBySlug(slug);
+  return head({
+    title: `${f.title} · ${f.client} | Artists at Core Films`,
+    desc: `${f.story} ${f.format} by Artists at Core Films for ${f.client}.`.slice(0, 300),
+    path: filmHref(f),
+    image: largest(f.img),
+  });
 }
 
-export function servicesDetailed() {
-  const row = (s, i) => {
-    const example = s.example
-      ? btn('Watch an example', `https://www.youtube.com/watch?v=${s.example}`, { variant: 'text', icon: 'play', attrs: `target="_blank" rel="noopener" data-video="${s.example}"` })
-      : '';
-    const more = s.link
-      ? btn('Explore AI video', s.link, { variant: 'text' })
-      : btn('Get a quote for this', `/contact-us/?service=${s.slug}`, { variant: 'text' });
-    return `<article class="srow${i % 2 ? ' srow--rev' : ''}" id="${s.slug}">
-    <figure class="srow__media" data-reveal><div data-parallax="8">${img(s.img, { alt: s.alt, sizes: '(max-width: 900px) 92vw, 50vw', pos: s.imgPos || '' })}</div></figure>
-    <div class="srow__text">
-      <p class="srow__num" data-reveal>${pad(i + 1)} <span>/ ${pad(SERVICES.length)}</span>${s.isNew ? '<span class="tag-new">New</span>' : ''}</p>
-      <h2 class="h2" data-reveal>${s.title}</h2>
-      <p class="lead" data-reveal>${s.desc}</p>
-      <ul class="chips" data-reveal>${s.tags.map((t) => `<li>${t}</li>`).join('')}</ul>
-      <div class="srow__links" data-reveal>${example}${more}</div>
+export function filmPage({ slug }) {
+  const f = filmBySlug(slug);
+  const facts = [
+    ['Client', f.client],
+    ['Our role', f.role],
+    ['Format', f.format],
+    ['Length', f.duration],
+    ['Year', f.year],
+    ['Location', f.place],
+  ].filter(([, v]) => v);
+  const pool = FILMS.filter((o) => o.slug !== f.slug);
+  const related = [...pool.filter((o) => o.group === f.group), ...pool.filter((o) => o.group !== f.group)].slice(0, 3);
+  return `<article class="film" data-film>
+  <header class="wrap film__head">
+    <nav class="crumbs" aria-label="Breadcrumb" data-reveal><a href="/">Home</a><span aria-hidden="true">/</span><a href="/our-work/">Our Work</a><span aria-hidden="true">/</span><span aria-current="page">${esc(f.title)}</span></nav>
+    ${eyebrow([f.format, f.year].filter(Boolean).join(' · '))}
+    <h1 class="h1 film__title" data-reveal>${esc(f.title)}</h1>
+    <p class="lead film__story" data-reveal>${esc(f.story)}</p>
+  </header>
+  <div class="wrap">
+    <div class="player" data-player data-id="${f.id}"${f.start ? ` data-start="${f.start}"` : ''} data-title="${esc(f.title)}">
+      ${img(f.img, { alt: `Still from ${f.title}`, sizes: '(max-width: 1680px) 100vw, 1600px', eager: true, priority: true, pos: f.pos || '' })}
+      <button class="player__btn" type="button" data-player-play aria-label="Play ${esc(f.title)}"><span>${ICONS.play}</span>Play film${f.duration ? ` · ${f.duration}` : ''}</button>
     </div>
-  </article>`;
-  };
-  return `<section class="services-list section" aria-label="Our services">
-  <div class="wrap">${SERVICES.map(row).join('')}</div>
-</section>`;
-}
-
-export function finishing() {
-  const items = ['Editing', 'Colour grading', 'Sound design', 'Music', 'VFX', 'Motion graphics', 'Subtitles', 'Other languages', 'TV, web & social formats'];
-  return `<section class="finish section surface" aria-labelledby="fi-h">
-  <div class="wrap finish__grid">
-    <div class="finish__text">
-      ${eyebrow('Post-production')}
-      ${heading('Finishing that makes|*the difference.*', { id: 'fi-h' })}
-      <p class="lead" data-reveal>Every film gets professional editing, colour grading, sound design and music. We add VFX, motion graphics, subtitles and versions in other languages, and deliver in the formats you need for TV, web and social.</p>
-      <ul class="chips" data-reveal>${items.map((t) => `<li>${t}</li>`).join('')}</ul>
+  </div>
+  <div class="wrap film__facts">
+    <dl>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+    <div class="film__links">
+      ${btn('All our work', '/our-work/', { variant: 'outline', icon: 'arrow' })}
+      <a class="text-link" href="${ytHref(f)}" target="_blank" rel="noopener">Watch on YouTube ${ICONS.arrowUp}</a>
     </div>
-    <figure class="finish__media" data-reveal>${img('svc-post', { alt: 'A colour grading suite with control panel and reference monitors', sizes: '(max-width: 900px) 92vw, 50vw' })}</figure>
+  </div>
+</article>
+<section class="section section--line related" aria-labelledby="rel-h">
+  <div class="wrap">
+    <div class="sec-head">${heading('More films', { id: 'rel-h' })}</div>
+    <div class="work__grid">${related.map((r) => filmCard(r)).join('')}</div>
+  </div>
+</section>
+${quoteBand()}`;
+}
+
+/* ---------- Clients ---------- */
+export function clientWall() {
+  return `<section class="clients section" aria-label="Client logos">
+  <div class="wrap">${CLIENT_GROUPS.map(
+    (g, i) => `<div class="cgroup" data-reveal>
+      <h2 class="cgroup__h"><span>${String(i + 1).padStart(2, '0')}</span>${g.title}</h2>
+      <ul class="logos">${g.logos.map(logoItem).join('')}</ul>
+    </div>`,
+  ).join('')}</div>
+</section>`;
+}
+
+/* ---------- About Us ---------- */
+export function aboutIntro() {
+  return `<section class="about section" aria-label="Who we are">
+  <div class="wrap about__grid">
+    <p class="about__body" data-reveal>${ABOUT.body}</p>
+    <figure class="about__media" data-reveal>${img('BTS-2.png', { alt: 'A camera rig on a crane at a stadium shoot', sizes: '(max-width: 900px) 92vw, 46vw' })}</figure>
   </div>
 </section>`;
 }
 
-/* ---------- AI video page ---------- */
-export function aiStatement() {
-  return `<section class="statement section" aria-label="Our approach">
-  <div class="wrap statement__inner">
-    ${eyebrow('Our approach')}
-    <p class="statement__text" data-reveal>AI cuts time and cost. <span class="dim">Our team keeps the quality and the brand safe.</span> Every AI video is guided by experienced producers, <span class="dim">with script and brand review on every video.</span></p>
+export function founders() {
+  const card = (p) => `<li class="founder" data-reveal>
+    <div class="founder__portrait${p.photo ? '' : ' founder__portrait--type'}">${
+      p.photo ? img(p.photo, { alt: `Portrait of ${p.name}`, sizes: '(max-width: 700px) 92vw, 46vw' }) : `<span aria-hidden="true">${p.initials}</span>`
+    }</div>
+    <h3 class="founder__name">${p.name}</h3>
+    <p class="founder__role">${p.role}</p>
+    <a class="founder__mail" href="mailto:${p.email}">${p.email}</a>
+  </li>`;
+  return `<section class="founders section section--line" aria-labelledby="fo-h">
+  <div class="wrap">
+    <div class="sec-head">${heading('Founders', { id: 'fo-h' })}</div>
+    <ul class="founders__grid">${FOUNDERS.map(card).join('')}</ul>
   </div>
 </section>`;
 }
 
-export function aiUses() {
-  return `<section class="aiuses section surface" aria-labelledby="au-h">
+export function team() {
+  return `<section class="team section section--line" aria-labelledby="team-h">
   <div class="wrap">
     <div class="sec-head">
-      <div>${eyebrow('Where it works best')}${heading('Built for the work|*that moves fast.*', { id: 'au-h' })}</div>
+      ${heading('The team', { id: 'team-h' })}
+      <p class="sec-head__aside" data-reveal>Film fanatics, designers and seasoned producers, on set and on location across India.</p>
     </div>
-    <ul class="ucards">${AI_USES.map(
-      (u, i) => `<li class="ucard" data-reveal><span class="ucard__n">${pad(i + 1)}</span><h3 class="h3">${u.title}</h3><p>${u.desc}</p></li>`,
-    ).join('')}</ul>
+    <ul class="team__grid">${TEAM_PHOTOS.map(([f, alt]) => `<li data-reveal>${img(f, { alt, sizes: '(max-width: 700px) 92vw, 31vw' })}</li>`).join('')}</ul>
   </div>
 </section>`;
 }
 
-export function aiOfferings() {
-  const [prod, avatar] = SERVICES.filter((s) => s.isNew);
-  const block = (s, imgName, alt, i, extra = '') => `<article class="srow${i % 2 ? ' srow--rev' : ''}">
-    <figure class="srow__media" data-reveal><div data-parallax="8">${img(imgName, { alt, sizes: '(max-width: 900px) 92vw, 50vw', pos: s.imgPos || '' })}</div>${extra}</figure>
-    <div class="srow__text">
-      <p class="srow__num" data-reveal>${pad(i + 1)} <span>/ 02</span><span class="tag-new">New</span></p>
-      <h3 class="h2" data-reveal>${s.title}</h3>
-      <p class="lead" data-reveal>${s.desc}</p>
-      <ul class="chips" data-reveal>${s.tags.map((t) => `<li>${t}</li>`).join('')}</ul>
-      <div class="srow__links" data-reveal>${btn('Get a quote', `/contact-us/?service=${s.slug}`, { variant: 'outline' })}</div>
+export function btsGrid() {
+  const used = new Set(TEAM_PHOTOS.map(([f]) => f).concat('BTS-2.png'));
+  const list = BTS_PHOTOS.filter((f) => !used.has(f));
+  return `<section class="bts section section--line" id="behind-the-scenes" aria-labelledby="bts-h">
+  <div class="wrap">
+    <div class="sec-head">
+      ${heading('Behind the scenes', { id: 'bts-h' })}
+      <p class="sec-head__aside" data-reveal>Studios and stadiums, deserts and Himalayan villages.</p>
     </div>
-  </article>`;
-  return `<section class="services-list section" aria-labelledby="of-h">
-  <div class="wrap">
-    <div class="sec-head">${`<div>${eyebrow('AI services')}${heading('Two ways to create with AI', { id: 'of-h' })}</div>`}</div>
-    ${block(prod, 'ai-studio', 'A producer and an editor reviewing AI-generated storyboard frames in an edit suite', 0)}
-    ${block(avatar, 'svc-avatar', 'A presenter speaking to camera in a softly lit studio', 1, '<ul class="ai__langs ai__langs--float" aria-label="Languages"><li>Hindi</li><li>English</li><li>+ more</li></ul>')}
-  </div>
-</section>`;
-}
-
-/* ---------- Gallery ---------- */
-const BTS_SKIP = new Set(['BTS-17.jpg']);
-export function galleryGrid() {
-  const list = BTS_PHOTOS.filter((f) => !BTS_SKIP.has(f));
-  return `<section class="gallery section" aria-label="Behind the scenes photographs">
-  <div class="wrap">
-    <div class="gallery__grid" data-gallery>${list
+    <div class="bts__grid" data-gallery>${list
       .map(
-        (f, i) => `<a class="gallery__item" href="${largest(f)}" data-lb-index="${i}" aria-label="Open photo ${i + 1} of ${list.length}">${img(f, { alt: `Behind the scenes with Artists at Core Films, photo ${i + 1}`, sizes: '(max-width: 600px) 46vw, (max-width: 1100px) 31vw, 23vw' })}</a>`,
+        (f, i) => `<a class="bts__item" href="${largest(f)}" data-lb-index="${i}" aria-label="Open photo ${i + 1} of ${list.length}">${img(f, {
+          alt: `Behind the scenes with Artists at Core Films, photo ${i + 1}`,
+          sizes: '(max-width: 600px) 46vw, (max-width: 1100px) 31vw, 25vw',
+        })}</a>`,
       )
       .join('')}</div>
   </div>
@@ -142,57 +171,58 @@ export function galleryGrid() {
 }
 
 /* ---------- Contact ---------- */
-function serviceSelect() {
-  const opts = [...SERVICES.map((s) => [s.slug, s.title]), ['not-sure', 'Not sure yet — advise me']];
+function timelineSelect() {
   return `<div class="field field--select" data-select>
-    <label class="field__label" id="svc-label">Service you need</label>
-    <input type="hidden" name="service" value="" data-select-input>
-    <button type="button" class="select__btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="svc-label svc-value" data-select-btn>
-      <span id="svc-value" class="select__value is-placeholder" data-select-value>Choose a service</span>
+    <label class="field__label" id="tl-label">Timeline</label>
+    <input type="hidden" name="timeline" value="" data-select-input>
+    <button type="button" class="select__btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="tl-label tl-value" data-select-btn>
+      <span id="tl-value" class="select__value is-placeholder" data-select-value>When do you need it?</span>
       <span class="select__chev">${ICONS.chevron}</span>
     </button>
-    <ul class="select__list" role="listbox" tabindex="-1" aria-labelledby="svc-label" data-select-list hidden>${opts
-      .map(([v, t]) => `<li role="option" id="opt-${v}" data-value="${v}" aria-selected="false"><span>${t}</span><span class="select__tick">✓</span></li>`)
-      .join('')}</ul>
+    <ul class="select__list" role="listbox" tabindex="-1" aria-labelledby="tl-label" data-select-list hidden>${TIMELINES.map(
+      (t, i) => `<li role="option" id="tl-${i}" data-value="${esc(t)}" aria-selected="false"><span>${t}</span><span class="select__tick">✓</span></li>`,
+    ).join('')}</ul>
   </div>`;
 }
 
 export function contactBlock() {
-  return `<section class="contact section" aria-labelledby="enq-h">
+  return `<section class="contact section" id="enquire" aria-label="Enquiry form and contact details">
   <div class="wrap contact__grid">
-    <div class="contact__formwrap">
-      ${eyebrow('Enquire')}
-      ${heading('Tell us about|*your project.*', { id: 'enq-h' })}
-      <form class="form" action="/api/contact.php" method="post" novalidate data-form>
-        <div class="form__grid">
-          <div class="field"><label class="field__label" for="f-name">Name *</label><input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100"><p class="field__err" aria-live="polite"></p></div>
-          <div class="field"><label class="field__label" for="f-email">Email *</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="150"><p class="field__err" aria-live="polite"></p></div>
-          <div class="field"><label class="field__label" for="f-phone">Phone *</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20" pattern="[0-9+()\\-\\s]{7,20}"><p class="field__err" aria-live="polite"></p></div>
-          ${serviceSelect()}
-          <div class="field field--full"><label class="field__label" for="f-msg">Message *</label><textarea id="f-msg" name="message" rows="5" required maxlength="3000" placeholder="Goals, audience, timelines, references…"></textarea><p class="field__err" aria-live="polite"></p></div>
-          <div class="hp" aria-hidden="true"><label for="f-company">Company</label><input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
-        </div>
-        <div class="form__foot">
-          <button class="btn btn--solid" type="submit" data-submit><span class="btn__label">Send enquiry</span><span class="btn__icon">${ICONS.arrowUp}</span></button>
-          <p class="form__note">We reply within one working day. Prefer to talk? <a href="${SITE.phones[0].href}">Call us</a> or <a href="${SITE.whatsapp}" target="_blank" rel="noopener">WhatsApp</a>.</p>
-        </div>
-        <div class="form__status" role="status" aria-live="polite" data-form-status></div>
-      </form>
-    </div>
+    <form class="form" action="/api/contact.php" method="post" novalidate data-form>
+      <div class="form__grid">
+        <div class="field"><label class="field__label" for="f-name">Name *</label><input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100"><p class="field__err" aria-live="polite"></p></div>
+        <div class="field"><label class="field__label" for="f-company">Company</label><input id="f-company" name="company" type="text" autocomplete="organization" maxlength="120"></div>
+        <div class="field"><label class="field__label" for="f-email">Email *</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="150"><p class="field__err" aria-live="polite"></p></div>
+        <div class="field"><label class="field__label" for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20"><p class="field__err" aria-live="polite"></p></div>
+        <fieldset class="field field--full field--choice" data-choice>
+          <legend class="field__label">What are you making? *</legend>
+          <div class="choices">${MAKING.map(
+            (m) => `<label class="choice"><input type="radio" name="making" value="${m.value}" required><span>${m.label}</span></label>`,
+          ).join('')}</div>
+          <p class="field__err" aria-live="polite"></p>
+        </fieldset>
+        ${timelineSelect()}
+        <div class="field field--full"><label class="field__label" for="f-msg">Message *</label><textarea id="f-msg" name="message" rows="5" required maxlength="3000" placeholder="The story, the audience, any references…"></textarea><p class="field__err" aria-live="polite"></p></div>
+        <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      </div>
+      <div class="form__foot">
+        <button class="btn btn--accent" type="submit" data-submit><span class="btn__label">Send</span><span class="btn__icon">${ICONS.arrowUp}</span></button>
+        <p class="form__note">We reply within one working day.</p>
+      </div>
+      <div class="form__status" role="status" aria-live="polite" data-form-status></div>
+    </form>
     <aside class="contact__info" aria-label="Contact details">
-      <div class="info" data-reveal><h2 class="info__h">${ICONS.pin}Studio</h2><a href="${SITE.address.map}" target="_blank" rel="noopener">${SITE.address.line},<br>${SITE.address.city} ${SITE.address.postcode}</a></div>
-      <div class="info" data-reveal><h2 class="info__h">${ICONS.phone}Call</h2>${SITE.phones.map((p) => `<a href="${p.href}">${p.label}</a>`).join('')}</div>
-      <div class="info" data-reveal><h2 class="info__h">${ICONS.mail}Email</h2>${SITE.emails.map((e) => `<a href="mailto:${e}">${e}</a>`).join('')}</div>
-      <div class="info" data-reveal><h2 class="info__h">Social</h2><div class="social">${SITE.social.map((s) => `<a href="${s.href}" target="_blank" rel="noopener" aria-label="${s.label}">${socialIcon(s.label)}</a>`).join('')}</div></div>
-      <a class="wa-card" href="${SITE.whatsapp}" target="_blank" rel="noopener" data-reveal><span class="wa-card__icon">${ICONS.whatsapp}</span><span><b>Chat on WhatsApp</b><small>${SITE.phones[0].label}</small></span>${ICONS.arrowUp}</a>
+      <a class="wa-card" href="${SITE.whatsapp}" target="_blank" rel="noopener"><span class="wa-card__icon">${ICONS.whatsapp}</span><span><b>WhatsApp us</b><small>${SITE.phones[0].label}</small></span>${ICONS.arrowUp}</a>
+      <div class="info"><h2 class="info__h">Studio</h2><a href="${SITE.address.map}" target="_blank" rel="noopener">${SITE.address.full}</a></div>
+      <div class="info"><h2 class="info__h">Call</h2><p>${SITE.phones.map((p) => `<a href="${p.href}">${p.label}</a>`).join('<span aria-hidden="true"> | </span>')}</p></div>
+      <div class="info"><h2 class="info__h">Email</h2><p>${SITE.emails.map((e) => `<a href="mailto:${e}">${e}</a>`).join('<span aria-hidden="true"> | </span>')}</p></div>
+      <div class="info"><h2 class="info__h">Follow</h2><div class="social">${SITE.social.map((s) => `<a href="${s.href}" target="_blank" rel="noopener" aria-label="${s.label}">${socialIcon(s.label)}</a>`).join('')}</div></div>
     </aside>
   </div>
-  <div class="wrap contact__map" data-reveal>
-    <iframe title="Map: Artists at Core Films, Sector 49, Gurgaon" data-src="${SITE.address.embed}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-lazy-iframe></iframe>
+  <div class="wrap contact__map">
+    <iframe title="Map: Artists at Core Films, Wembley Estate, Sector 49, Gurgaon" src="${SITE.address.embed}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    <a class="text-link" href="${SITE.address.map}" target="_blank" rel="noopener">Open in Google Maps ${ICONS.arrowUp}</a>
   </div>
 </section>`;
 }
 
-export const AI_FAQS = [FAQS[2], FAQS[3], FAQS[1], FAQS[5]];
-
-export const aiFaq = () => faq(AI_FAQS);
