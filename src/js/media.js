@@ -4,6 +4,14 @@ import { qs, qsa, lockScroll, unlockScroll } from './core.js';
 const YT_ID = /^[\w-]{6,20}$/;
 
 /**
+ * Phones can refuse to start a video with sound by themselves, which can leave the player black. On touch screens the
+ * film therefore loads paused, with YouTube's thumbnail and play button showing; elsewhere it starts straight away.
+ */
+const canAutoplay = () => !window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+const watchUrl = (id, start) => `https://www.youtube.com/watch?v=${id}${start ? `&t=${start}s` : ''}`;
+
+/**
  * @param {string} id YouTube id
  * @param {number} start seconds
  * @param {string} title accessible name
@@ -11,10 +19,11 @@ const YT_ID = /^[\w-]{6,20}$/;
  */
 function ytFrame(id, start, title) {
   const iframe = document.createElement('iframe');
-  iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1${start ? `&start=${start}` : ''}`;
+  iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=${canAutoplay() ? 1 : 0}&rel=0&modestbranding=1&playsinline=1${start ? `&start=${start}` : ''}`;
   iframe.title = title || 'Film player';
   iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-  iframe.allowFullscreen = true;
+  // YouTube refuses to play (error 153) when it can't see which site embeds it.
+  iframe.referrerPolicy = 'strict-origin-when-cross-origin';
   return iframe;
 }
 
@@ -23,6 +32,7 @@ export function initVideoModal() {
   const dialog = qs('[data-vmodal]');
   const frame = qs('[data-vmodal-frame]');
   const cap = qs('[data-vmodal-cap]');
+  const link = qs('[data-vmodal-link]');
   if (!dialog || !frame) return;
 
   const close = () => { if (dialog.open) dialog.close(); };
@@ -42,10 +52,12 @@ export function initVideoModal() {
     e.preventDefault();
     const start = Number.parseInt(trigger.dataset.start || '0', 10);
     const caption = trigger.dataset.caption || '';
-    frame.replaceChildren(ytFrame(id, start, caption || trigger.getAttribute('aria-label')));
     if (cap) cap.textContent = caption;
+    if (link) link.href = watchUrl(id, start);
     lockScroll();
+    // Open first: a player that loads inside a hidden dialog has no size to draw into.
     dialog.showModal();
+    frame.replaceChildren(ytFrame(id, start, caption || trigger.getAttribute('aria-label')));
   });
 }
 

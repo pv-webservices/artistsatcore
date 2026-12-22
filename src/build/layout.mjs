@@ -146,6 +146,7 @@ export function globals() {
   <button class="vmodal__close" type="button" data-vmodal-close aria-label="Close film">${ICONS.close}</button>
   <div class="vmodal__frame" data-vmodal-frame></div>
   <p class="vmodal__cap" data-vmodal-cap></p>
+  <a class="vmodal__link" data-vmodal-link href="https://www.youtube.com/" target="_blank" rel="noopener">Not playing? Watch on YouTube ${ICONS.arrowUp}</a>
 </dialog>
 <dialog class="lightbox" data-lightbox aria-label="Photo viewer">
   <button class="lightbox__close" type="button" data-lb-close aria-label="Close">${ICONS.close}</button>

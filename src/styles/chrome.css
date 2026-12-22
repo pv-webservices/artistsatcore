@@ -137,10 +137,12 @@ body:has(dialog[open]) .wa-fab, body:has(.drawer.is-open) .wa-fab { display: non
 .vmodal[open], .lightbox[open] { display: grid; place-items: center; animation: fadeIn 0.3s var(--ease-out); }
 .vmodal::backdrop, .lightbox::backdrop { background: transparent; }
 @keyframes fadeIn { from { opacity: 0; } }
-.vmodal[open] { grid-template-rows: auto auto; align-content: center; gap: 16px; }
+.vmodal[open] { grid-template-rows: auto auto auto; align-content: center; gap: 16px; }
 .vmodal__frame { width: min(94vw, calc(80vh * 16 / 9)); aspect-ratio: 16 / 9; background: #000; }
 .vmodal__frame iframe { width: 100%; height: 100%; border: 0; }
 .vmodal__cap { font-size: 0.9rem; color: rgba(255, 255, 255, 0.75); text-align: center; padding-inline: 20px; }
+.vmodal__link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 0.88rem; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.vmodal__link svg { width: 13px; height: 13px; }
 .vmodal__close, .lightbox__close {
   position: absolute; top: 18px; right: 18px; z-index: 2;
   display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
