@@ -40,6 +40,9 @@ export function largest(name) {
   return `/media/${m.slug}-${m.widths[m.widths.length - 1]}.webp`;
 }
 
+/** JPEG version of a film cover, for link previews and video markup. */
+export const shareImage = (name) => `/media/${media()[name].share}`;
+
 export const ICONS = {
   arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>',
   arrowUp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>',

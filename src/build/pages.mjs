@@ -1,10 +1,10 @@
 /** Sections that belong to a single page, including the generated per-film pages. */
 import {
-  SITE, FILMS, WORK_FILTERS, WORK_GROUPS, AI_STUDIO, CLIENT_GROUPS, ABOUT, FOUNDERS, TEAM_PHOTOS, MAKING, TIMELINES,
+  SITE, FILMS, WORK_FILTERS, WORK_GROUPS, AI_STUDIO, CLIENT_GROUPS, ABOUT, FOUNDERS, FOUNDERS_TOGETHER, TEAM_PHOTOS, MAKING, TIMELINES,
   filmBySlug,
 } from './site-data.mjs';
 import { BTS_PHOTOS } from '../../scripts/media-sources.mjs';
-import { img, largest, esc, ICONS, btn, heading, eyebrow, socialIcon } from './ui.mjs';
+import { img, largest, shareImage, esc, ICONS, btn, heading, eyebrow, socialIcon } from './ui.mjs';
 import { filmCard, filmHref, logoItem, ytHref, quoteBand } from './sections.mjs';
 import { head } from './layout.mjs';
 
@@ -46,13 +46,34 @@ export function workGrid() {
 }
 
 /* ---------- Film pages (one per film, generated from FILMS) ---------- */
+/** "22:02" -> "PT22M2S" */
+const isoDuration = (d) => {
+  const [m, s] = d.split(':').map(Number);
+  return `PT${m ? `${m}M` : ''}${s ? `${s}S` : ''}`;
+};
+
+/** Lets the film appear in Google's video results. */
+const videoLd = (f) => ({
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: f.title,
+  description: f.story,
+  thumbnailUrl: [SITE.url + shareImage(f.img)],
+  uploadDate: f.uploaded,
+  duration: isoDuration(f.duration),
+  embedUrl: `https://www.youtube.com/embed/${f.id}`,
+  url: SITE.url + filmHref(f),
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+});
+
 export function filmHead({ slug }) {
   const f = filmBySlug(slug);
   return head({
     title: `${f.title} · ${f.client} | Artists at Core Films`,
     desc: `${f.story} ${f.format} by Artists at Core Films for ${f.client}.`.slice(0, 300),
     path: filmHref(f),
-    image: largest(f.img),
+    image: shareImage(f.img),
+    ld: videoLd(f),
   });
 }
 
@@ -77,7 +98,7 @@ export function filmPage({ slug }) {
   </header>
   <div class="wrap">
     <div class="player" data-player data-id="${f.id}"${f.start ? ` data-start="${f.start}"` : ''} data-title="${esc(f.title)}">
-      ${img(f.img, { alt: `Still from ${f.title}`, sizes: '(max-width: 1680px) 100vw, 1600px', eager: true, priority: true, pos: f.pos || '' })}
+      ${img(f.img, { alt: `Cover of ${f.title}`, sizes: '(max-width: 1680px) 100vw, 1600px', eager: true, priority: true, pos: f.pos || '' })}
       <button class="player__btn" type="button" data-player-play aria-label="Play ${esc(f.title)}"><span>${ICONS.play}</span>Play film${f.duration ? ` · ${f.duration}` : ''}</button>
     </div>
   </div>
@@ -122,17 +143,17 @@ export function aboutIntro() {
 
 export function founders() {
   const card = (p) => `<li class="founder" data-reveal>
-    <div class="founder__portrait${p.photo ? '' : ' founder__portrait--type'}">${
-      p.photo ? img(p.photo, { alt: `Portrait of ${p.name}`, sizes: '(max-width: 700px) 92vw, 46vw' }) : `<span aria-hidden="true">${p.initials}</span>`
-    }</div>
+    ${p.photo ? `<div class="founder__portrait">${img(p.photo, { alt: `Portrait of ${p.name}`, sizes: '(max-width: 700px) 92vw, 46vw' })}</div>` : ''}
     <h3 class="founder__name">${p.name}</h3>
     <p class="founder__role">${p.role}</p>
+    <p class="founder__bio">${p.bio}</p>
     <a class="founder__mail" href="mailto:${p.email}">${p.email}</a>
   </li>`;
   return `<section class="founders section section--line" aria-labelledby="fo-h">
   <div class="wrap">
     <div class="sec-head">${heading('Founders', { id: 'fo-h' })}</div>
     <ul class="founders__grid">${FOUNDERS.map(card).join('')}</ul>
+    <p class="founders__together" data-reveal>${FOUNDERS_TOGETHER}</p>
   </div>
 </section>`;
 }
@@ -150,8 +171,7 @@ export function team() {
 }
 
 export function btsGrid() {
-  const used = new Set(TEAM_PHOTOS.map(([f]) => f).concat('BTS-2.png'));
-  const list = BTS_PHOTOS.filter((f) => !used.has(f));
+  const list = BTS_PHOTOS;
   return `<section class="bts section section--line" id="behind-the-scenes" aria-labelledby="bts-h">
   <div class="wrap">
     <div class="sec-head">
@@ -188,7 +208,10 @@ function timelineSelect() {
 export function contactBlock() {
   return `<section class="contact section" id="enquire" aria-label="Enquiry form and contact details">
   <div class="wrap contact__grid">
-    <form class="form" action="/api/contact.php" method="post" novalidate data-form>
+    <form class="form" action="https://formsubmit.co/${SITE.enquiry.to}" data-endpoint="https://formsubmit.co/ajax/${SITE.enquiry.to}" method="post" novalidate data-form>
+      <input type="hidden" name="_cc" value="${SITE.enquiry.cc}">
+      <input type="hidden" name="_subject" value="New enquiry from the website">
+      <input type="hidden" name="_template" value="table">
       <div class="form__grid">
         <div class="field"><label class="field__label" for="f-name">Name *</label><input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100"><p class="field__err" aria-live="polite"></p></div>
         <div class="field"><label class="field__label" for="f-company">Company</label><input id="f-company" name="company" type="text" autocomplete="organization" maxlength="120"></div>
@@ -203,7 +226,7 @@ export function contactBlock() {
         </fieldset>
         ${timelineSelect()}
         <div class="field field--full"><label class="field__label" for="f-msg">Message *</label><textarea id="f-msg" name="message" rows="5" required maxlength="3000" placeholder="The story, the audience, any references…"></textarea><p class="field__err" aria-live="polite"></p></div>
-        <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="hp" aria-hidden="true"><label for="f-honey">Leave this empty</label><input id="f-honey" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
       </div>
       <div class="form__foot">
         <button class="btn btn--accent" type="submit" data-submit><span class="btn__label">Send</span><span class="btn__icon">${ICONS.arrowUp}</span></button>

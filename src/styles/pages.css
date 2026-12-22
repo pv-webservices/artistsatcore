@@ -71,13 +71,11 @@ body:has(.site-header.is-hidden) .filterbar { top: 0; }
 .founders__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); }
 .founder__portrait { aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius); background: var(--surface); margin-bottom: 20px; }
 .founder__portrait img { width: 100%; height: 100%; object-fit: cover; }
-/* Until portraits arrive: a designed typographic panel, never an empty placeholder image */
-.founder__portrait--type { display: grid; place-items: center; background: var(--ink); color: var(--paper); }
-.founder__portrait--type span { font-family: var(--serif); font-size: clamp(5rem, 14vw, 13rem); line-height: 1; letter-spacing: -0.02em; }
-.founder:nth-child(2) .founder__portrait--type { background: var(--accent); }
 .founder__name { font-family: var(--serif); font-weight: 400; font-size: var(--fs-h2); line-height: 1.05; }
 .founder__role { margin-top: 6px; color: var(--grey); }
-.founder__mail { display: inline-block; margin-top: 10px; border-bottom: 1px solid var(--accent); }
+.founder__bio { margin-top: 1.25rem; max-width: 62ch; color: var(--ink-2); }
+.founders__together { margin-top: clamp(2rem, 4vw, 3.5rem); padding-top: clamp(1.5rem, 3vw, 2.25rem); border-top: 1px solid var(--line); max-width: 46ch; font-family: var(--serif); font-size: clamp(1.35rem, 2vw, 1.9rem); line-height: 1.3; }
+.founder__mail { display: inline-block; margin-top: 1.25rem; border-bottom: 1px solid var(--accent); }
 .founder__mail:hover { color: var(--accent); }
 @media (max-width: 640px) { .founders__grid { grid-template-columns: 1fr; } .founder__portrait { aspect-ratio: 1; } }
 
@@ -91,6 +89,8 @@ body:has(.site-header.is-hidden) .filterbar { top: 0; }
 .bts__item { display: block; overflow: hidden; border-radius: var(--radius); background: var(--surface); }
 .bts__item:nth-child(7n + 1) { grid-column: span 2; grid-row: span 2; }
 .bts__item:nth-child(7n + 5) { grid-column: span 2; }
+/* Photo 15 is wide, not large, so the grid ends on a full row */
+.bts__item:last-child { grid-row: auto; }
 .bts__item img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out); }
 .bts__item:hover img { transform: scale(1.04); }
 @media (max-width: 800px) {
@@ -161,5 +161,5 @@ body:has(.site-header.is-hidden) .filterbar { top: 0; }
 .wa-card > svg { width: 16px; height: 16px; }
 .contact__map { display: grid; gap: 14px; justify-items: start; margin-top: clamp(3rem, 6vw, 5rem); }
 .contact__map iframe { width: 100%; height: clamp(320px, 40vw, 460px); border: 1px solid var(--line); }
-@media (max-width: 900px) { .contact__grid { grid-template-columns: 1fr; } .contact__info { order: -1; } }
+@media (max-width: 900px) { .contact__grid { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .form__grid { grid-template-columns: 1fr; } }

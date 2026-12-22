@@ -39,7 +39,7 @@ async function letterboxCrop(img) {
   return { cutTop, cutBottom };
 }
 
-async function processPhoto(srcPath, name, { widths = [480, 960, 1600], trimBars = false, quality = 78 }) {
+async function processPhoto(srcPath, name, { widths = [480, 960, 1600], trimBars = false, quality = 78, share = false }) {
   let img = sharp(srcPath, { failOn: 'none' }).rotate();
   const meta = await img.metadata();
   let { width, height } = meta;
@@ -61,7 +61,11 @@ async function processPhoto(srcPath, name, { widths = [480, 960, 1600], trimBars
         .toFile(path.join(OUT, `${s}-${w}.webp`)),
     ),
   );
-  return { slug: s, w: width, h: height, widths: outWidths };
+  if (!share) return { slug: s, w: width, h: height, widths: outWidths };
+  // JPEG copy for link previews and Google video results: some apps don't read WebP there.
+  const shareFile = `${s}-share.jpg`;
+  await img.clone().resize({ width: 1200 }).jpeg({ quality: 82, mozjpeg: true }).toFile(path.join(OUT, shareFile));
+  return { slug: s, w: width, h: height, widths: outWidths, share: shareFile };
 }
 
 /** Recolours a light-on-transparent mark to one solid ink colour, keeping its shape (alpha x brightness). */
@@ -105,7 +109,7 @@ async function run() {
       return;
     }
     const src = isGen ? path.join(genDir, file) : path.join(ROOT, 'public', file);
-    manifest[item.name] = item.logo ? await processLogo(src, item.name, item) : await processPhoto(src, file, item);
+    manifest[item.name] = item.logo ? await processLogo(src, item.name, item) : await processPhoto(src, isGen ? file : item.name, item);
   });
   await Promise.all(jobs);
 
@@ -118,13 +122,13 @@ async function run() {
   const fav = path.join(ROOT, 'public', '1.png');
   await sharp(fav).resize(32, 32, { fit: 'contain', background: '#000' }).png().toFile(path.join(ROOT, 'static', 'favicon-32.png'));
   await sharp(fav).resize(180, 180, { fit: 'contain', background: '#000' }).png().toFile(path.join(ROOT, 'static', 'apple-touch-icon.png'));
-  // Social share card from the showreel.
-  await sharp(path.join(ROOT, 'public', 'yt', 'hKTf4vDOjnE.jpg')).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 82 })
+  // Social share card: a text-free frame.
+  await sharp(path.join(ROOT, 'public', 'Beyond-the-Call-of-Duty.png')).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 82 })
     .toFile(path.join(ROOT, 'static', 'og-image.jpg'));
 
   // Drop outputs that no source produces any more, so stale files are not deployed.
   const keep = new Set(['logo.webp', 'logo.png', 'logo-ink.webp']);
-  Object.values(manifest).forEach((m) => (m.logo ? [`${m.slug}.webp`] : m.widths.map((w) => `${m.slug}-${w}.webp`)).forEach((f) => keep.add(f)));
+  Object.values(manifest).forEach((m) => (m.logo ? [`${m.slug}.webp`] : [...m.widths.map((w) => `${m.slug}-${w}.webp`), ...(m.share ? [m.share] : [])]).forEach((f) => keep.add(f)));
   const stale = (await readdir(OUT)).filter((f) => !keep.has(f));
   await Promise.all(stale.map((f) => rm(path.join(OUT, f))));
   if (stale.length) console.log(`removed ${stale.length} stale files`);

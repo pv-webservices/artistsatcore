@@ -1,0 +1,43 @@
+FINAL THUMBNAILS - Artists at Core Films
+All images are 1920 x 1080 JPG.
+
+FILM COVERS
+Each file name matches the film's page address: /work/<file name>
+Use the cover on the film card, the film page and the share image.
+
+ai-showreel.jpg  =  AI Showreel
+ai-short-film.jpg  =  The Healthy Herd
+ai-song.jpg  =  Banga Bagh
+ai-promo.jpg  =  Rise of the Tigers
+sheetal-devi.jpg  =  Sheetal Devi
+yogesh-kathuniya.jpg  =  Flight of Faith Yogesh Kathuniya
+beyond-the-call-of-duty.jpg  =  Beyond the Call of Duty
+the-strongest-link.jpg  =  The Strongest Link
+walmart-foundation-fpos.jpg  =  Cultivating a Culture of Prosperity
+amfi-ek-hero-mujhme-bhi.jpg  =  Ek Hero Mujhme Bhi
+amfi-hardesh-chawla.jpg  =  Nivesh Ka Sahi Kadam
+samarth-by-hyundai-geeta-rao.jpg  =  Samarth by Hyundai Geeta Rao
+samarth-heroes-sumarty.jpg  =  Samarth Heroes Sumarty
+samsung-solve-for-tomorrow.jpg  =  Solve for Tomorrow
+samarth-heroes-geetha-saleesh.jpg  =  Samarth Heroes Geetha Saleesh
+pehchan-institute-badlaav-humse-hai.jpg  =  Pehchan Institute Badlaav Humse Hai
+samsung-anushka-menon.jpg  =  Anushka Menon
+naukri-rms.jpg  =  Naukri RMS
+dlf-emporio.jpg  =  DLF Emporio
+brookfield-properties-india-story.jpg  =  Brookfield Properties India Story
+gates-foundation-every-life-counts.jpg  =  Every Life Counts
+nestle-educate-the-girl-child.jpg  =  Educate the Girl Child
+westin-brand-film.jpg  =  Westin Brand Film
+swachh-bharat-film-competition.jpg  =  Swachh Bharat Film Competition
+
+FILM NAMES TO CHANGE ON THE SITE
+Hardesh Chawla  ->  Nivesh Ka Sahi Kadam
+AI Promo  ->  Rise of the Tigers
+AI Song  ->  Banga Bagh
+AI Short Film  ->  The Healthy Herd
+
+HOMEPAGE SECTION IMAGES
+homepage-ai-studio.jpg  =  AI Studio
+homepage-our-work.jpg  =  Our Work
+homepage-clients.jpg  =  Clients
+homepage-about-us.jpg  =  About Us

@@ -159,6 +159,20 @@ function mailtoFallback(data) {
   return `mailto:dheeraj@artistsatcore.com?cc=richa@artistsatcore.com&subject=${encodeURIComponent('A story to tell: enquiry from the website')}&body=${encodeURIComponent(body)}`;
 }
 
+/** The form service. In dev a local stand-in answers, so testing never emails the client. */
+const enquiryEndpoint = (form) => (import.meta.env.DEV ? '/api/dev-enquiry' : form.dataset.endpoint);
+
+/** What lands in the inbox: readable labels, the visitor's address as reply-to, and a subject that names them. */
+const enquiryPayload = (data) => {
+  const making = MAKING_LABELS[data.making] || '-';
+  return {
+    Name: data.name, Company: data.company || '-', email: data.email, Phone: data.phone || '-',
+    Making: making, Timeline: data.timeline || '-', Message: data.message,
+    _subject: `New enquiry: ${data.name}${data.company ? `, ${data.company}` : ''} (${making})`,
+    _replyto: data.email, _cc: data._cc, _template: data._template, _honey: data._honey,
+  };
+};
+
 export function initForm() {
   const form = qs('[data-form]');
   if (!form) return;
@@ -205,15 +219,17 @@ export function initForm() {
     qs('.btn__label', submit).textContent = 'Sending…';
     status.innerHTML = '';
     try {
-      const res = await fetch(form.action, {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data),
+      const res = await fetch(enquiryEndpoint(form), {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(enquiryPayload(data)),
       });
       const json = await res.json().catch(() => null);
-      if (!res.ok || !json?.ok) throw new Error(json?.error || 'unavailable');
+      // FormSubmit answers 200 with success: "false" when an address is not activated yet.
+      if (!res.ok || String(json?.success) !== 'true') throw new Error(json?.message || `HTTP ${res.status}`);
       form.reset();
       const first = data.name.split(' ')[0].replace(/[<>&"]/g, '');
       status.innerHTML = `<p class="ok">Thank you, ${first}. Your story is with us and we will be in touch within one working day.</p>`;
-    } catch {
+    } catch (err) {
+      console.error('Enquiry not sent:', err.message);
       status.innerHTML = `<p class="err">We couldn't send your message just now. Please <a href="${mailtoFallback(data)}">email it to us instead</a> or call <a href="tel:+919810736701">+91 98107 36701</a>.</p>`;
     } finally {
       submit.removeAttribute('data-loading');

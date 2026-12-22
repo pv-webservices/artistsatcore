@@ -1,6 +1,6 @@
 /**
- * Home hero. Slide 1 is the showreel, autoplaying muted and full width (YouTube IFrame API);
- * when it ends, the film stills take over, then the reel plays again.
+ * Home hero. Rotates full-width film stills. When a text-free showreel is set (SITE.showreel.background), slide 1 is
+ * that reel, autoplaying muted (YouTube IFrame API); when it ends the stills take over, then the reel plays again.
  * The reel's own HD frame sits underneath as a poster until the video is really playing,
  * so the hero is never blank and reduced-motion / data-saver visitors still get a sharp image.
  */
@@ -145,7 +145,7 @@ export function initHero() {
   }).observe(hero);
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : schedule()));
 
-  setDotDuration(0, (VIDEO_START_TIMEOUT + SLIDE_MS) / 1000);
+  if (videoSlide) setDotDuration(0, (VIDEO_START_TIMEOUT + SLIDE_MS) / 1000);
   schedule();
   // Start the reel straight away: the poster covers the wait.
   startVideo();

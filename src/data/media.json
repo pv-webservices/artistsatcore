@@ -1,38 +1,8 @@
 {
- "Beyond-Duty.png": {
-  "slug": "beyond-duty-p",
-  "w": 1600,
-  "h": 900,
-  "widths": [
-   640,
-   1024,
-   1600
-  ]
- },
  "Beyond-the-Call-of-Duty.png": {
   "slug": "beyond-the-call-of-duty-p",
   "w": 1600,
   "h": 900,
-  "widths": [
-   640,
-   1024,
-   1600
-  ]
- },
- "Bill-Gates.png": {
-  "slug": "bill-gates-p",
-  "w": 1600,
-  "h": 764,
-  "widths": [
-   640,
-   1024,
-   1600
-  ]
- },
- "Brookfield-Properties-in-India.png": {
-  "slug": "brookfield-properties-in-india-p",
-  "w": 1600,
-  "h": 714,
   "widths": [
    640,
    1024,
@@ -49,57 +19,8 @@
    1600
   ]
  },
- "BTS-1.jpg": {
-  "slug": "bts-1",
-  "w": 1280,
-  "h": 678,
-  "widths": [
-   480,
-   960,
-   1280
-  ]
- },
- "BTS-1.png": {
-  "slug": "bts-1-p",
-  "w": 1442,
-  "h": 1040,
-  "widths": [
-   480,
-   960,
-   1442
-  ]
- },
  "BTS-10.jpeg": {
   "slug": "bts-10-e",
-  "w": 1600,
-  "h": 1200,
-  "widths": [
-   480,
-   960,
-   1600
-  ]
- },
- "BTS-10.jpg": {
-  "slug": "bts-10",
-  "w": 768,
-  "h": 960,
-  "widths": [
-   480,
-   768
-  ]
- },
- "BTS-10.png": {
-  "slug": "bts-10-p",
-  "w": 1600,
-  "h": 915,
-  "widths": [
-   480,
-   960,
-   1600
-  ]
- },
- "BTS-11.jpeg": {
-  "slug": "bts-11-e",
   "w": 1600,
   "h": 1200,
   "widths": [
@@ -117,26 +38,6 @@
    960
   ]
  },
- "BTS-11.png": {
-  "slug": "bts-11-p",
-  "w": 1600,
-  "h": 1063,
-  "widths": [
-   480,
-   960,
-   1600
-  ]
- },
- "BTS-12-A.jpg": {
-  "slug": "bts-12-a",
-  "w": 1244,
-  "h": 1247,
-  "widths": [
-   480,
-   960,
-   1244
-  ]
- },
  "BTS-12.jpeg": {
   "slug": "bts-12-e",
   "w": 1600,
@@ -145,76 +46,6 @@
    480,
    960,
    1600
-  ]
- },
- "BTS-12.jpg": {
-  "slug": "bts-12",
-  "w": 1280,
-  "h": 576,
-  "widths": [
-   480,
-   960,
-   1280
-  ]
- },
- "BTS-13.jpg": {
-  "slug": "bts-13",
-  "w": 1280,
-  "h": 576,
-  "widths": [
-   480,
-   960,
-   1280
-  ]
- },
- "BTS-13.png": {
-  "slug": "bts-13-p",
-  "w": 1600,
-  "h": 1604,
-  "widths": [
-   480,
-   960,
-   1600
-  ]
- },
- "BTS-14-1.jpg": {
-  "slug": "bts-14-1",
-  "w": 1600,
-  "h": 926,
-  "widths": [
-   480,
-   960,
-   1600
-  ]
- },
- "BTS-14.jpg": {
-  "slug": "bts-14",
-  "w": 1280,
-  "h": 576,
-  "widths": [
-   480,
-   960,
-   1280
-  ]
- },
- "BTS-15.jpg": {
-  "slug": "bts-15",
-  "w": 1280,
-  "h": 576,
-  "widths": [
-   480,
-   960,
-   1280
-  ]
- },
- "BTS-16.jpg": {
-  "slug": "bts-16",
-  "w": 1280,
-  "h": 576,
-  "widths": [
-   480,
-   960,
-   1280
   ]
  },
  "BTS-17.jpg": {
@@ -247,26 +78,6 @@
    1280
   ]
  },
- "BTS-2.jpeg": {
-  "slug": "bts-2-e",
-  "w": 1600,
-  "h": 1200,
-  "widths": [
-   480,
-   960,
-   1600
-  ]
- },
- "BTS-2.jpg": {
-  "slug": "bts-2",
-  "w": 1280,
-  "h": 576,
-  "widths": [
-   480,
-   960,
-   1280
-  ]
- },
  "BTS-2.png": {
   "slug": "bts-2-p",
   "w": 1600,
@@ -285,26 +96,6 @@
    480,
    960,
    1600
-  ]
- },
- "BTS-21-scaled.jpg": {
-  "slug": "bts-21-scaled",
-  "w": 1600,
-  "h": 2133,
-  "widths": [
-   480,
-   960,
-   1600
-  ]
- },
- "BTS-22.jpg": {
-  "slug": "bts-22",
-  "w": 1536,
-  "h": 2048,
-  "widths": [
-   480,
-   960,
-   1536
   ]
  },
  "BTS-23.jpg": {
@@ -337,70 +128,10 @@
    1600
   ]
  },
- "BTS-26-scaled.jpg": {
-  "slug": "bts-26-scaled",
-  "w": 1600,
-  "h": 2133,
-  "widths": [
-   480,
-   960,
-   1600
-  ]
- },
- "BTS-27-scaled.jpg": {
-  "slug": "bts-27-scaled",
-  "w": 1600,
-  "h": 2133,
-  "widths": [
-   480,
-   960,
-   1600
-  ]
- },
- "BTS-28-scaled.jpg": {
-  "slug": "bts-28-scaled",
-  "w": 1600,
-  "h": 1200,
-  "widths": [
-   480,
-   960,
-   1600
-  ]
- },
- "BTS-29-scaled.jpg": {
-  "slug": "bts-29-scaled",
-  "w": 1600,
-  "h": 1200,
-  "widths": [
-   480,
-   960,
-   1600
-  ]
- },
  "BTS-3.jpeg": {
   "slug": "bts-3-e",
   "w": 1600,
   "h": 1200,
-  "widths": [
-   480,
-   960,
-   1600
-  ]
- },
- "BTS-3.jpg": {
-  "slug": "bts-3",
-  "w": 1280,
-  "h": 576,
-  "widths": [
-   480,
-   960,
-   1280
-  ]
- },
- "BTS-3.png": {
-  "slug": "bts-3-p",
-  "w": 1600,
-  "h": 660,
   "widths": [
    480,
    960,
@@ -417,16 +148,6 @@
    1600
   ]
  },
- "BTS-31-scaled.jpg": {
-  "slug": "bts-31-scaled",
-  "w": 1600,
-  "h": 2133,
-  "widths": [
-   480,
-   960,
-   1600
-  ]
- },
  "BTS-33.jpg": {
   "slug": "bts-33",
   "w": 1280,
@@ -435,35 +156,6 @@
    480,
    960,
    1280
-  ]
- },
- "BTS-4.jpeg": {
-  "slug": "bts-4-e",
-  "w": 1536,
-  "h": 2048,
-  "widths": [
-   480,
-   960,
-   1536
-  ]
- },
- "BTS-4.jpg": {
-  "slug": "bts-4",
-  "w": 1280,
-  "h": 576,
-  "widths": [
-   480,
-   960,
-   1280
-  ]
- },
- "BTS-4.png": {
-  "slug": "bts-4-p",
-  "w": 828,
-  "h": 1426,
-  "widths": [
-   480,
-   828
   ]
  },
  "BTS-5.jpeg": {
@@ -486,54 +178,6 @@
    1280
   ]
  },
- "BTS-5.png": {
-  "slug": "bts-5-p",
-  "w": 828,
-  "h": 1071,
-  "widths": [
-   480,
-   828
-  ]
- },
- "BTS-6.jpeg": {
-  "slug": "bts-6-e",
-  "w": 1600,
-  "h": 1200,
-  "widths": [
-   480,
-   960,
-   1600
-  ]
- },
- "BTS-6.jpg": {
-  "slug": "bts-6",
-  "w": 1280,
-  "h": 577,
-  "widths": [
-   480,
-   960,
-   1280
-  ]
- },
- "BTS-6.png": {
-  "slug": "bts-6-p",
-  "w": 828,
-  "h": 1447,
-  "widths": [
-   480,
-   828
-  ]
- },
- "BTS-7.jpeg": {
-  "slug": "bts-7-e",
-  "w": 1536,
-  "h": 2048,
-  "widths": [
-   480,
-   960,
-   1536
-  ]
- },
  "BTS-7.jpg": {
   "slug": "bts-7",
   "w": 1280,
@@ -542,25 +186,6 @@
    480,
    960,
    1280
-  ]
- },
- "BTS-7.png": {
-  "slug": "bts-7-p",
-  "w": 828,
-  "h": 477,
-  "widths": [
-   480,
-   828
-  ]
- },
- "BTS-8.jpeg": {
-  "slug": "bts-8-e",
-  "w": 1536,
-  "h": 2048,
-  "widths": [
-   480,
-   960,
-   1536
   ]
  },
  "BTS-8.jpg": {
@@ -572,69 +197,298 @@
    960
   ]
  },
- "BTS-8.png": {
-  "slug": "bts-8-p",
-  "w": 1600,
-  "h": 1597,
-  "widths": [
-   480,
-   960,
-   1600
-  ]
- },
- "BTS-9.jpeg": {
-  "slug": "bts-9-e",
-  "w": 1536,
-  "h": 2048,
-  "widths": [
-   480,
-   960,
-   1536
-  ]
- },
- "BTS-9.jpg": {
-  "slug": "bts-9",
-  "w": 960,
-  "h": 534,
-  "widths": [
-   480,
-   960
-  ]
- },
- "BTS-9.png": {
-  "slug": "bts-9-p",
-  "w": 1600,
-  "h": 799,
-  "widths": [
-   480,
-   960,
-   1600
-  ]
- },
- "DLF-Emporio.png": {
-  "slug": "dlf-emporio-p",
-  "w": 1600,
-  "h": 813,
+ "cover-ai-promo": {
+  "slug": "cover-ai-promo",
+  "w": 1920,
+  "h": 1080,
   "widths": [
    640,
    1024,
-   1600
-  ]
+   1600,
+   1920
+  ],
+  "share": "cover-ai-promo-share.jpg"
+ },
+ "cover-ai-short-film": {
+  "slug": "cover-ai-short-film",
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1024,
+   1600,
+   1920
+  ],
+  "share": "cover-ai-short-film-share.jpg"
+ },
+ "cover-ai-showreel": {
+  "slug": "cover-ai-showreel",
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1024,
+   1600,
+   1920
+  ],
+  "share": "cover-ai-showreel-share.jpg"
+ },
+ "cover-ai-song": {
+  "slug": "cover-ai-song",
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1024,
+   1600,
+   1920
+  ],
+  "share": "cover-ai-song-share.jpg"
+ },
+ "cover-amfi-ek-hero-mujhme-bhi": {
+  "slug": "cover-amfi-ek-hero-mujhme-bhi",
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1024,
+   1600,
+   1920
+  ],
+  "share": "cover-amfi-ek-hero-mujhme-bhi-share.jpg"
+ },
+ "cover-amfi-hardesh-chawla": {
+  "slug": "cover-amfi-hardesh-chawla",
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1024,
+   1600,
+   1920
+  ],
+  "share": "cover-amfi-hardesh-chawla-share.jpg"
+ },
+ "cover-beyond-the-call-of-duty": {
+  "slug": "cover-beyond-the-call-of-duty",
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1024,
+   1600,
+   1920
+  ],
+  "share": "cover-beyond-the-call-of-duty-share.jpg"
+ },
+ "cover-brookfield-properties-india-story": {
+  "slug": "cover-brookfield-properties-india-story",
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1024,
+   1600,
+   1920
+  ],
+  "share": "cover-brookfield-properties-india-story-share.jpg"
+ },
+ "cover-dlf-emporio": {
+  "slug": "cover-dlf-emporio",
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1024,
+   1600,
+   1920
+  ],
+  "share": "cover-dlf-emporio-share.jpg"
+ },
+ "cover-gates-foundation-every-life-counts": {
+  "slug": "cover-gates-foundation-every-life-counts",
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1024,
+   1600,
+   1920
+  ],
+  "share": "cover-gates-foundation-every-life-counts-share.jpg"
+ },
+ "cover-naukri-rms": {
+  "slug": "cover-naukri-rms",
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1024,
+   1600,
+   1920
+  ],
+  "share": "cover-naukri-rms-share.jpg"
+ },
+ "cover-nestle-educate-the-girl-child": {
+  "slug": "cover-nestle-educate-the-girl-child",
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1024,
+   1600,
+   1920
+  ],
+  "share": "cover-nestle-educate-the-girl-child-share.jpg"
+ },
+ "cover-pehchan-institute-badlaav-humse-hai": {
+  "slug": "cover-pehchan-institute-badlaav-humse-hai",
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1024,
+   1600,
+   1920
+  ],
+  "share": "cover-pehchan-institute-badlaav-humse-hai-share.jpg"
+ },
+ "cover-samarth-by-hyundai-geeta-rao": {
+  "slug": "cover-samarth-by-hyundai-geeta-rao",
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1024,
+   1600,
+   1920
+  ],
+  "share": "cover-samarth-by-hyundai-geeta-rao-share.jpg"
+ },
+ "cover-samarth-heroes-geetha-saleesh": {
+  "slug": "cover-samarth-heroes-geetha-saleesh",
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1024,
+   1600,
+   1920
+  ],
+  "share": "cover-samarth-heroes-geetha-saleesh-share.jpg"
+ },
+ "cover-samarth-heroes-sumarty": {
+  "slug": "cover-samarth-heroes-sumarty",
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1024,
+   1600,
+   1920
+  ],
+  "share": "cover-samarth-heroes-sumarty-share.jpg"
+ },
+ "cover-samsung-anushka-menon": {
+  "slug": "cover-samsung-anushka-menon",
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1024,
+   1600,
+   1920
+  ],
+  "share": "cover-samsung-anushka-menon-share.jpg"
+ },
+ "cover-samsung-solve-for-tomorrow": {
+  "slug": "cover-samsung-solve-for-tomorrow",
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1024,
+   1600,
+   1920
+  ],
+  "share": "cover-samsung-solve-for-tomorrow-share.jpg"
+ },
+ "cover-sheetal-devi": {
+  "slug": "cover-sheetal-devi",
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1024,
+   1600,
+   1920
+  ],
+  "share": "cover-sheetal-devi-share.jpg"
+ },
+ "cover-swachh-bharat-film-competition": {
+  "slug": "cover-swachh-bharat-film-competition",
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1024,
+   1600,
+   1920
+  ],
+  "share": "cover-swachh-bharat-film-competition-share.jpg"
+ },
+ "cover-the-strongest-link": {
+  "slug": "cover-the-strongest-link",
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1024,
+   1600,
+   1920
+  ],
+  "share": "cover-the-strongest-link-share.jpg"
+ },
+ "cover-walmart-foundation-fpos": {
+  "slug": "cover-walmart-foundation-fpos",
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1024,
+   1600,
+   1920
+  ],
+  "share": "cover-walmart-foundation-fpos-share.jpg"
+ },
+ "cover-westin-brand-film": {
+  "slug": "cover-westin-brand-film",
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1024,
+   1600,
+   1920
+  ],
+  "share": "cover-westin-brand-film-share.jpg"
+ },
+ "cover-yogesh-kathuniya": {
+  "slug": "cover-yogesh-kathuniya",
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1024,
+   1600,
+   1920
+  ],
+  "share": "cover-yogesh-kathuniya-share.jpg"
  },
  "Gazi-Khan-Barna-1.png": {
   "slug": "gazi-khan-barna-1-p",
   "w": 1600,
   "h": 708,
-  "widths": [
-   640,
-   1024,
-   1600
-  ]
- },
- "Gazi-Khan-Barna.png": {
-  "slug": "gazi-khan-barna-p",
-  "w": 1600,
-  "h": 718,
   "widths": [
    640,
    1024,
@@ -651,14 +505,48 @@
    1600
   ]
  },
- "Geetha-Saleesh-Samarth-by-Hyundai.png": {
-  "slug": "geetha-saleesh-samarth-by-hyundai-p",
-  "w": 1600,
-  "h": 900,
+ "homepage-about-us": {
+  "slug": "homepage-about-us",
+  "w": 1920,
+  "h": 1080,
   "widths": [
    640,
    1024,
-   1600
+   1600,
+   1920
+  ]
+ },
+ "homepage-ai-studio": {
+  "slug": "homepage-ai-studio",
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1024,
+   1600,
+   1920
+  ]
+ },
+ "homepage-clients": {
+  "slug": "homepage-clients",
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1024,
+   1600,
+   1920
+  ]
+ },
+ "homepage-our-work": {
+  "slug": "homepage-our-work",
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1024,
+   1600,
+   1920
   ]
  },
  "logo-1finance": {
@@ -922,66 +810,6 @@
   ],
   "logo": true
  },
- "Naukri-RMS-1.png": {
-  "slug": "naukri-rms-1-p",
-  "w": 1600,
-  "h": 900,
-  "widths": [
-   640,
-   1024,
-   1600
-  ]
- },
- "Naukri-RMS.png": {
-  "slug": "naukri-rms-p",
-  "w": 1600,
-  "h": 900,
-  "widths": [
-   640,
-   1024,
-   1600
-  ]
- },
- "Nestle-Educate-A-GirlChild.png": {
-  "slug": "nestle-educate-a-girlchild-p",
-  "w": 1600,
-  "h": 692,
-  "widths": [
-   640,
-   1024,
-   1600
-  ]
- },
- "Samsung-Anushka-Menon.png": {
-  "slug": "samsung-anushka-menon-p",
-  "w": 1600,
-  "h": 900,
-  "widths": [
-   640,
-   1024,
-   1600
-  ]
- },
- "Swacch-Bharat.png": {
-  "slug": "swacch-bharat-p",
-  "w": 1600,
-  "h": 900,
-  "widths": [
-   640,
-   1024,
-   1600
-  ]
- },
- "The-Strongest-Link.png": {
-  "slug": "the-strongest-link-p",
-  "w": 1600,
-  "h": 900,
-  "widths": [
-   640,
-   1024,
-   1600
-  ]
- },
  "Westin-Brand-Film-1.png": {
   "slug": "westin-brand-film-1-p",
   "w": 1600,
@@ -992,90 +820,10 @@
    1600
   ]
  },
- "Westin-Brand-Film.png": {
-  "slug": "westin-brand-film-p",
-  "w": 1600,
-  "h": 836,
-  "widths": [
-   640,
-   1024,
-   1600
-  ]
- },
- "yt/1yH44MmODho.jpg": {
-  "slug": "yt-1yh44mmodho",
-  "w": 1280,
-  "h": 720,
-  "widths": [
-   640,
-   960,
-   1280
-  ]
- },
- "yt/5j7zN_EsIaY.jpg": {
-  "slug": "yt-5j7zn-esiay",
-  "w": 1280,
-  "h": 720,
-  "widths": [
-   640,
-   960,
-   1280
-  ]
- },
- "yt/8JsYj3YoxXg.jpg": {
-  "slug": "yt-8jsyj3yoxxg",
-  "w": 1280,
-  "h": 720,
-  "widths": [
-   640,
-   960,
-   1280
-  ]
- },
- "yt/hKTf4vDOjnE.jpg": {
-  "slug": "yt-hktf4vdojne",
-  "w": 1280,
-  "h": 579,
-  "widths": [
-   640,
-   960,
-   1280
-  ]
- },
  "yt/iPdPGvGT3S8.jpg": {
   "slug": "yt-ipdpgvgt3s8",
   "w": 1280,
   "h": 720,
-  "widths": [
-   640,
-   960,
-   1280
-  ]
- },
- "yt/jQ05W0gJoxw.jpg": {
-  "slug": "yt-jq05w0gjoxw",
-  "w": 1280,
-  "h": 578,
-  "widths": [
-   640,
-   960,
-   1280
-  ]
- },
- "yt/jZmoNtU7DnA.jpg": {
-  "slug": "yt-jzmontu7dna",
-  "w": 1280,
-  "h": 720,
-  "widths": [
-   640,
-   960,
-   1280
-  ]
- },
- "yt/oJ2DzrsQs6o.jpg": {
-  "slug": "yt-oj2dzrsqs6o",
-  "w": 1280,
-  "h": 578,
   "widths": [
    640,
    960,
@@ -1090,44 +838,6 @@
    640,
    960,
    1280
-  ]
- },
- "yt/PmdEATRDIuM.jpg": {
-  "slug": "yt-pmdeatrdium",
-  "w": 1280,
-  "h": 720,
-  "widths": [
-   640,
-   960,
-   1280
-  ]
- },
- "yt/rQAXccuL54E.jpg": {
-  "slug": "yt-rqaxccul54e",
-  "w": 1280,
-  "h": 720,
-  "widths": [
-   640,
-   960,
-   1280
-  ]
- },
- "yt/TpnRfO-JGao.jpg": {
-  "slug": "yt-tpnrfo-jgao",
-  "w": 1280,
-  "h": 720,
-  "widths": [
-   640,
-   960,
-   1280
-  ]
- },
- "yt/xaNYbCmdhHA.jpg": {
-  "slug": "yt-xanybcmdhha",
-  "w": 640,
-  "h": 358,
-  "widths": [
-   640
   ]
  }
 }

@@ -28,8 +28,15 @@ export const SITE = {
     { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=100064005909036' },
     { label: 'Instagram', href: 'https://www.instagram.com/artistsatcore' },
   ],
-  /** The 60-second showreel that autoplays in the home hero. */
-  showreel: { id: 'hKTf4vDOjnE', title: 'Showreel', poster: 'yt/hKTf4vDOjnE.jpg' },
+  /**
+   * id: the showreel behind "Watch with sound".
+   * background: YouTube id of the text-free cut that autoplays muted behind the home headline. The original
+   * has captions burned in, which clash with the headline, so the hero opens on film stills until the
+   * client sends the clean cut. Set the id here and it plays first again.
+   */
+  showreel: { id: 'hKTf4vDOjnE', background: null, poster: 'Beyond-the-Call-of-Duty.png' },
+  /** Enquiries go to `to` with `cc` copied, through FormSubmit (see README, "Enquiry form"). */
+  enquiry: { to: 'dheeraj@artistsatcore.com', cc: 'richa@artistsatcore.com' },
 };
 
 /** The brief: five links plus a Get a quote button. */
@@ -64,66 +71,67 @@ const AI_ROLE = 'Script, look development, generation, edit, sound and grade';
 
 /**
  * group: where the film sits in the Our Work order. cats: which filters show it.
- * img: still from public/ (yt/<id>.jpg are HD frames taken from the film's YouTube upload).
- * year: null where the client has not confirmed it yet.
+ * uploaded: the YouTube upload date, needed by the VideoObject markup.
+ * Each film's cover is the client's final thumbnail, named after its slug (see FILM_COVERS in media-sources.mjs).
  */
-export const FILMS = [
+const FILM_LIST = [
   /* AI — showreel first, then the short film, the song and the promo */
-  { slug: 'ai-showreel', id: 'iPdPGvGT3S8', title: 'AI Showreel', client: AI_CLIENT, format: 'Showreel', duration: '1:54', year: 2026, group: 'ai', cats: ['ai'], img: 'yt/iPdPGvGT3S8.jpg',
+  { slug: 'ai-showreel', id: 'iPdPGvGT3S8', title: 'AI Showreel', client: AI_CLIENT, format: 'Showreel', duration: '1:54', year: 2026, uploaded: '2026-11-22T20:33:55-08:00', group: 'ai', cats: ['ai'],
     story: 'Ad films, brand films and campaigns, made end to end with AI.', role: AI_ROLE },
-  { slug: 'ai-short-film', id: 'xaNYbCmdhHA', title: 'AI Short Film', client: AI_CLIENT, format: 'Short film', duration: '1:53', year: 2026, group: 'ai', cats: ['ai'], img: 'yt/xaNYbCmdhHA.jpg',
+  { slug: 'ai-short-film', id: 'xaNYbCmdhHA', title: 'The Healthy Herd', client: AI_CLIENT, format: 'Short film', duration: '1:53', year: 2026, uploaded: '2026-11-22T20:38:34-08:00', group: 'ai', cats: ['ai'],
     story: 'A short film made end to end with AI, directed by people who know story.', role: AI_ROLE },
-  { slug: 'ai-song', id: 'rQAXccuL54E', title: 'AI Song', client: AI_CLIENT, format: 'Music video', duration: '0:50', year: 2026, group: 'ai', cats: ['ai'], img: 'yt/rQAXccuL54E.jpg',
+  { slug: 'ai-song', id: 'rQAXccuL54E', title: 'Banga Bagh', client: AI_CLIENT, format: 'Music video', duration: '0:50', year: 2026, uploaded: '2026-11-22T20:42:22-08:00', group: 'ai', cats: ['ai'],
     story: 'A music video made end to end with AI.', role: AI_ROLE },
-  { slug: 'ai-promo', id: 'jZmoNtU7DnA', title: 'AI Promo', client: AI_CLIENT, format: 'Promo', duration: '0:40', year: 2026, group: 'ai', cats: ['ai'], img: 'yt/jZmoNtU7DnA.jpg',
+  { slug: 'ai-promo', id: 'jZmoNtU7DnA', title: 'Rise of the Tigers', client: AI_CLIENT, format: 'Promo', duration: '0:40', year: 2026, uploaded: '2026-11-22T20:44:20-08:00', group: 'ai', cats: ['ai'],
     story: 'A 40-second promo made end to end with AI.', role: AI_ROLE },
 
   /* Non-fiction */
-  { slug: 'sheetal-devi', id: 'OMskj5vWGdw', title: 'Sheetal Devi', client: 'Hyundai', format: 'Documentary', duration: '19:15', year: 2024, group: 'nonfiction', cats: ['nonfiction'], img: 'yt/OMskj5vWGdw.jpg',
-    story: 'The story of Sheetal Devi, the para-archer who draws the bow with her feet.', role: 'Production' },
-  { slug: 'yogesh-kathuniya', id: 'PmdEATRDIuM', title: 'Flight of Faith: Yogesh Kathuniya', client: 'Hyundai', format: 'Documentary', duration: '22:36', year: 2024, group: 'nonfiction', cats: ['nonfiction'], img: 'yt/PmdEATRDIuM.jpg',
+  { slug: 'sheetal-devi', id: 'OMskj5vWGdw', title: 'Sheetal Devi', client: 'Hyundai', format: 'Documentary', duration: '19:15', year: 2024, uploaded: '2024-09-10T01:20:12-07:00', group: 'nonfiction', cats: ['nonfiction'],
+    story: 'The story of an archer and her aim. We filmed it with empathy, so her talent leads and labels stay out of the way.', role: 'Production' },
+  { slug: 'yogesh-kathuniya', id: 'PmdEATRDIuM', title: 'Flight of Faith: Yogesh Kathuniya', client: 'Hyundai', format: 'Documentary', duration: '22:36', year: 2024, uploaded: '2024-02-28T06:55:39-08:00', group: 'nonfiction', cats: ['nonfiction'],
     story: 'The journey of Paralympic discus thrower Yogesh Kathuniya.', role: 'Production' },
-  { slug: 'beyond-the-call-of-duty', id: 'UydFmYCLmxE', title: 'Beyond the Call of Duty', client: 'Indian Peacekeepers at the UN', format: 'Documentary', duration: '30:27', year: 2020, group: 'nonfiction', cats: ['nonfiction', 'gov'], img: 'Beyond-the-Call-of-Duty.png', pos: '50% 30%',
-    story: 'The story of Indian peacekeepers serving with the United Nations.', role: 'Production' },
-  { slug: 'the-strongest-link', id: 'quzpjhlsvIU', title: 'The Strongest Link: Women Warriors of Chandmari', client: 'CNN-News18', format: 'Documentary', year: 2021, group: 'nonfiction', cats: ['nonfiction'], img: 'The-Strongest-Link.png',
+  { slug: 'beyond-the-call-of-duty', id: 'UydFmYCLmxE', title: 'Beyond the Call of Duty', client: 'Indian Peacekeepers at the UN', format: 'Documentary', duration: '30:27', year: 2020, uploaded: '2020-03-17T05:36:37-07:00', group: 'nonfiction', cats: ['nonfiction', 'gov'],
+    story: 'Indian peacekeepers at work across four continents. We travelled with the story by helicopter, by river and on foot.', role: 'Production' },
+  { slug: 'the-strongest-link', id: 'quzpjhlsvIU', title: 'The Strongest Link: Women Warriors of Chandmari', client: 'CNN-News18', format: 'Documentary', duration: '22:02', year: 2021, uploaded: '2021-06-24T04:11:38-07:00', group: 'nonfiction', cats: ['nonfiction'],
     story: 'The women warriors of Chandmari, for CNN-News18.', role: 'Production' },
 
   /* Brand films */
-  { slug: 'walmart-foundation-fpos', id: 'oJ2DzrsQs6o', title: 'Cultivating a Culture of Prosperity through FPOs', client: 'Walmart Foundation × S M Sehgal Foundation', format: 'Brand film', duration: '5:33', year: 2025, place: 'Kolar', group: 'brand', cats: ['brand', 'gov'], img: 'yt/oJ2DzrsQs6o.jpg',
-    story: 'How farmer producer organisations are building prosperity in Kolar.', role: 'Production' },
-  { slug: 'amfi-ek-hero-mujhme-bhi', id: '1yH44MmODho', title: 'Ek Hero Mujhme Bhi', client: 'AMFI · Network18', format: 'Brand film', duration: '1:30', year: null, group: 'brand', cats: ['brand'], img: 'yt/1yH44MmODho.jpg',
-    story: 'Mutual Funds Sahi Hai: Nivesh ka Sahi Kadam, for AMFI and Network18.', role: 'Production' },
-  { slug: 'amfi-hardesh-chawla', id: 'jQ05W0gJoxw', title: 'Hardesh Chawla', client: 'AMFI · CNBC-TV18', format: 'Brand film', duration: '1:00', year: null, group: 'brand', cats: ['brand'], img: 'yt/jQ05W0gJoxw.jpg',
-    story: 'Hardesh Chawla for Mutual Funds Sahi Hai: Nivesh ka Sahi Kadam, on CNBC-TV18.', role: 'Production' },
-  { slug: 'samarth-by-hyundai-geeta-rao', id: '8JsYj3YoxXg', title: 'Samarth by Hyundai with Geeta Rao', client: 'Hyundai · NDTV Profit', format: 'Brand film', duration: '1:36', year: null, group: 'brand', cats: ['brand'], img: 'yt/8JsYj3YoxXg.jpg',
+  { slug: 'walmart-foundation-fpos', id: 'oJ2DzrsQs6o', title: 'Cultivating a Culture of Prosperity through FPOs', client: 'Walmart Foundation × S M Sehgal Foundation', format: 'Brand film', duration: '5:33', year: 2025, uploaded: '2026-11-22T02:56:05-08:00', place: 'Kolar and Prayagraj (Allahabad)', group: 'brand', cats: ['brand', 'gov'],
+    story: 'From Kolar to Prayagraj, women farmers show what can change when a community grows and earns together.', role: 'Production' },
+  { slug: 'amfi-ek-hero-mujhme-bhi', id: '1yH44MmODho', title: 'Ek Hero Mujhme Bhi', client: 'AMFI · Network18', format: 'Brand film', duration: '1:30', year: 2025, uploaded: '2026-11-22T02:59:55-08:00', group: 'brand', cats: ['brand'],
+    story: '180 films in five months, across 10 states and 10 languages. Real people, real struggles, and how they still made investing a priority.', role: 'Production' },
+  { slug: 'amfi-hardesh-chawla', id: 'jQ05W0gJoxw', title: 'Nivesh Ka Sahi Kadam', client: 'AMFI · CNBC-TV18', format: 'Brand film', duration: '1:00', year: 2025, uploaded: '2026-11-22T03:02:47-08:00', group: 'brand', cats: ['brand'],
+    story: '180 films in five months, across 10 states and 10 languages. Real people, real struggles, and how they still made investing a priority.', role: 'Production' },
+  { slug: 'samarth-by-hyundai-geeta-rao', id: '8JsYj3YoxXg', title: 'Samarth by Hyundai with Geeta Rao', client: 'Hyundai · NDTV Profit', format: 'Brand film', duration: '1:36', year: 2024, uploaded: '2026-11-22T03:10:02-08:00', group: 'brand', cats: ['brand'],
     story: 'Samarth by Hyundai with Geeta Rao, on NDTV Profit.', role: 'Production' },
-  { slug: 'samarth-heroes-sumarty', id: '5j7zN_EsIaY', title: 'Samarth Heroes: Sumarty', client: 'Hyundai', format: 'Brand film', duration: '1:31', year: null, group: 'brand', cats: ['brand'], img: 'yt/5j7zN_EsIaY.jpg',
+  { slug: 'samarth-heroes-sumarty', id: '5j7zN_EsIaY', title: 'Samarth Heroes: Sumarty', client: 'Hyundai', format: 'Brand film', duration: '1:31', year: 2024, uploaded: '2026-11-22T03:15:22-08:00', group: 'brand', cats: ['brand'],
     story: 'Rising above and breaking barriers with Sumarty.', role: 'Production' },
-  { slug: 'samsung-solve-for-tomorrow', id: 'TpnRfO-JGao', title: 'Solve for Tomorrow', client: 'Samsung', format: 'Brand film', duration: '1:58', year: 2025, group: 'brand', cats: ['brand'], img: 'yt/TpnRfO-JGao.jpg',
-    story: 'Samsung Solve for Tomorrow.', role: 'Production' },
-  { slug: 'samarth-heroes-geetha-saleesh', id: 'IcEaD0Db1wA', title: 'Samarth Heroes: Geetha Saleesh', client: 'Hyundai', format: 'Brand film', year: 2024, group: 'brand', cats: ['brand'], img: 'Geetha-Saleesh-Samarth-by-Hyundai.png',
-    story: 'Turning obstacles into opportunities with Geetha Saleesh.', role: 'Production' },
-  { slug: 'pehchan-institute-badlaav-humse-hai', id: '0ViFQ-YS05Y', title: 'Pehchan Institute · Badlaav Humse Hai', client: 'AU Small Finance Bank × Network18', format: 'Branded series', year: 2023, group: 'brand', cats: ['brand'], img: 'Gazi-Khan-Barna-1.png',
+  { slug: 'samsung-solve-for-tomorrow', id: 'TpnRfO-JGao', title: 'Solve for Tomorrow', client: 'Samsung', format: 'Brand film', duration: '1:58', year: 2025, uploaded: '2025-01-23T19:03:45-08:00', group: 'brand', cats: ['brand'],
+    story: 'Young innovators with ideas for real problems. We filmed these rising stars while their journeys were still unfolding.', role: 'Production' },
+  { slug: 'samarth-heroes-geetha-saleesh', id: 'IcEaD0Db1wA', title: 'Samarth Heroes: Geetha Saleesh', client: 'Hyundai', format: 'Brand film', duration: '1:32', year: 2024, uploaded: '2024-05-17T00:58:23-07:00', group: 'brand', cats: ['brand'],
+    story: 'The story of a founder and the business she built. We let her ambition and her work do the talking.', role: 'Production' },
+  { slug: 'pehchan-institute-badlaav-humse-hai', id: '0ViFQ-YS05Y', title: 'Pehchan Institute · Badlaav Humse Hai', client: 'AU Small Finance Bank × Network18', format: 'Branded series', duration: '3:40', year: 2023, uploaded: '2023-12-23T00:58:25-08:00', group: 'brand', cats: ['brand'],
     story: 'Badlaav Humse Hai, season 2, for AU Small Finance Bank and Network18.', role: 'Production' },
-  { slug: 'samsung-anushka-menon', id: 'YOcGgzZe3i0', title: 'Anushka Menon', client: 'Samsung', format: 'Ad film', year: 2016, group: 'brand', cats: ['brand'], img: 'Samsung-Anushka-Menon.png',
+  { slug: 'samsung-anushka-menon', id: 'YOcGgzZe3i0', title: 'Anushka Menon', client: 'Samsung', format: 'Ad film', duration: '0:30', year: 2016, uploaded: '2016-08-26T03:33:21-07:00', group: 'brand', cats: ['brand'],
     story: 'An ad film for Samsung.', role: 'Production' },
-  { slug: 'naukri-rms', id: 'IhMZcKbwltM', title: 'Naukri RMS', client: 'Naukri', format: 'Product film', year: 2018, group: 'brand', cats: ['brand'], img: 'Naukri-RMS.png',
+  { slug: 'naukri-rms', id: 'IhMZcKbwltM', title: 'Naukri RMS', client: 'Naukri', format: 'Product film', duration: '2:06', year: 2018, uploaded: '2018-04-30T02:22:09-07:00', group: 'brand', cats: ['brand'],
     story: 'A new-age recruitment solution, explained.', role: 'Production' },
 
   /* Archive: the older work, kept as the brief asks */
-  { slug: 'dlf-emporio', id: 'Ygbw4mHHOIk', title: 'DLF Emporio', client: 'DLF', format: 'Brand film', year: 2016, group: 'archive', cats: ['brand'], img: 'DLF-Emporio.png',
+  { slug: 'dlf-emporio', id: 'Ygbw4mHHOIk', title: 'DLF Emporio', client: 'DLF', format: 'Brand film', duration: '0:30', year: 2016, uploaded: '2016-08-26T03:33:56-07:00', group: 'archive', cats: ['brand'],
     story: 'A brand film for DLF Emporio.', role: 'Production' },
-  { slug: 'brookfield-properties-india-story', id: '-rla1RaliOU', title: 'Brookfield Properties India Story', client: 'Brookfield Properties', format: 'Corporate film', year: 2020, group: 'archive', cats: ['brand'], img: 'Brookfield-Properties-in-India.png',
+  { slug: 'brookfield-properties-india-story', id: '-rla1RaliOU', title: 'Brookfield Properties India Story', client: 'Brookfield Properties', format: 'Corporate film', duration: '2:10', year: 2020, uploaded: '2020-04-02T22:32:59-07:00', group: 'archive', cats: ['brand'],
     story: 'The India story of Brookfield Properties and Candor TechSpace.', role: 'Production' },
-  { slug: 'gates-foundation-every-life-counts', id: '-is80pYdO7A', start: 11, title: 'Every Life Counts', client: 'Bill & Melinda Gates Foundation', format: 'Impact film', year: 2016, group: 'archive', cats: ['gov'], img: 'Bill-Gates.png',
+  { slug: 'gates-foundation-every-life-counts', id: '-is80pYdO7A', start: 11, title: 'Every Life Counts', client: 'Bill & Melinda Gates Foundation', format: 'Impact film', duration: '1:15', year: 2016, uploaded: '2016-08-26T03:34:34-07:00', group: 'archive', cats: ['gov'],
     story: 'Every Life Counts, for the Bill & Melinda Gates Foundation.', role: 'Production' },
-  { slug: 'nestle-educate-the-girl-child', id: '-B2Kn2mtPeM', title: '#EducateTheGirlChild', client: 'Nestlé', format: 'Campaign', year: 2018, group: 'archive', cats: ['brand'], img: 'Nestle-Educate-A-GirlChild.png',
+  { slug: 'nestle-educate-the-girl-child', id: '-B2Kn2mtPeM', title: '#EducateTheGirlChild', client: 'Nestlé', format: 'Campaign', duration: '0:45', year: 2018, uploaded: '2018-03-10T17:14:42-08:00', group: 'archive', cats: ['brand'],
     story: 'A campaign for Nestlé on educating the girl child.', role: 'Production' },
-  { slug: 'westin-brand-film', id: 'idxIaUF3Pg0', title: 'Westin Brand Film', client: 'Westin', format: 'Brand film', year: 2017, group: 'archive', cats: ['brand'], img: 'Westin-Brand-Film-1.png',
+  { slug: 'westin-brand-film', id: 'idxIaUF3Pg0', title: 'Westin Brand Film', client: 'Westin', format: 'Brand film', duration: '0:30', year: 2017, uploaded: '2017-01-24T23:07:06-08:00', group: 'archive', cats: ['brand'],
     story: 'A brand film for Westin.', role: 'Production' },
-  { slug: 'swachh-bharat-film-competition', id: 'IgIMKZ9oFgI', title: 'Swachh Bharat Film Competition', client: 'PIB India · ft. Amitabh Bachchan', format: 'Campaign', year: 2016, group: 'archive', cats: ['gov'], img: 'Swacch-Bharat.png',
+  { slug: 'swachh-bharat-film-competition', id: 'IgIMKZ9oFgI', title: 'Swachh Bharat Film Competition', client: 'PIB India · ft. Amitabh Bachchan', format: 'Campaign', duration: '1:07', year: 2016, uploaded: '2016-08-18T04:57:29-07:00', group: 'archive', cats: ['gov'],
     story: 'The Swachh Bharat Film Competition, featuring Amitabh Bachchan.', role: 'Production' },
 ];
+export const FILMS = FILM_LIST.map((f) => ({ ...f, img: `cover-${f.slug}` }));
 
 export const filmBySlug = (slug) => FILMS.find((f) => f.slug === slug);
 export const filmById = (id) => FILMS.find((f) => f.id === id);
@@ -131,21 +139,22 @@ export const filmById = (id) => FILMS.find((f) => f.id === id);
 /** Home: the strip of the six latest films. */
 export const LATEST = ['ai-showreel', 'sheetal-devi', 'walmart-foundation-fpos', 'samsung-solve-for-tomorrow', 'ai-short-film', 'amfi-ek-hero-mujhme-bhi'];
 
-/** Home hero: the showreel plays first, then these stills (each linked to its film). */
+/** Home hero stills, each linked to its film. Only frames with no text in them, so nothing runs behind the headline. */
 export const HERO_STILLS = [
   { slug: 'beyond-the-call-of-duty', img: 'Beyond-the-Call-of-Duty.png', pos: '50% 30%' },
+  { slug: 'ai-showreel', img: 'yt/iPdPGvGT3S8.jpg' },
+  { slug: 'sheetal-devi', img: 'yt/OMskj5vWGdw.jpg', pos: '50% 35%' },
   { slug: 'pehchan-institute-badlaav-humse-hai', img: 'Gazi-Khan-Barna-1.png' },
   { slug: 'samarth-heroes-geetha-saleesh', img: 'Geetha-Saleesh-Hyundai-Film.png' },
   { slug: 'westin-brand-film', img: 'Westin-Brand-Film-1.png' },
-  { slug: 'dlf-emporio', img: 'DLF-Emporio.png' },
 ];
 
-/** Home: four tiles, each with a one-liner (copy from the brief). */
+/** Home: four tiles, each with a one-liner (copy from the brief, images from the client's final set). */
 export const HOME_TILES = [
-  { title: 'AI Studio', line: 'Ad films, brand films and campaigns, made end to end with AI and directed by people who know story.', href: '/our-work/?filter=ai#work', img: 'yt/iPdPGvGT3S8.jpg', alt: 'Frame from the Artists at Core AI Showreel' },
-  { title: 'Our Work', line: 'Documentaries, brand films and AI campaigns, all told with the same care.', href: '/our-work/', img: 'Beyond-the-Call-of-Duty.png', pos: '50% 30%', alt: 'Still from Beyond the Call of Duty: Indian UN peacekeepers' },
-  { title: 'Clients', line: 'They brought the brief. We found the story.', href: '/clients/', img: 'yt/oJ2DzrsQs6o.jpg', alt: 'Still from the Walmart Foundation and S M Sehgal Foundation film' },
-  { title: 'About Us', line: 'Ex-TV executives making documentaries, brand films and AI-led ads.', href: '/about-us/', img: 'BTS-17.jpg', pos: '50% 30%', alt: 'The Artists at Core crew on set with Amitabh Bachchan' },
+  { title: 'AI Studio', line: 'Ad films, brand films and campaigns, made end to end with AI and directed by people who know story.', href: '/our-work/?filter=ai#work', img: 'homepage-ai-studio', alt: 'Frame from Rise of the Tigers, an AI promo: a rugby team walking out under stadium lights' },
+  { title: 'Our Work', line: 'Documentaries, brand films and AI campaigns, all told with the same care.', href: '/our-work/', img: 'homepage-our-work', alt: 'Still from Beyond the Call of Duty: Indian UN peacekeepers' },
+  { title: 'Clients', line: 'They brought the brief. We found the story.', href: '/clients/', img: 'homepage-clients', alt: 'Stills from the Walmart Foundation, Hyundai and Samsung films' },
+  { title: 'About Us', line: 'Ex-TV executives making documentaries, brand films and AI-led ads.', href: '/about-us/', img: 'homepage-about-us', alt: 'A camera rig on a crane at a stadium shoot' },
 ];
 
 /* ---------- AI Studio (shown on Our Work under the AI filter) ---------- */
@@ -201,11 +210,18 @@ export const ABOUT = {
   body: 'Artists at Core Films was founded by Richa Arora and Dheeraj Piplani, award-winning ex-TV executives. Today we make documentaries for streaming, brand films for some of India’s biggest names, and ad films made end to end with AI.',
 };
 
-/** photo: an image id once the client sends portraits (Richa's is still to come). */
+/** photo: an image id once the client sends portraits. Until then the card shows the name and bio only. */
 export const FOUNDERS = [
-  { name: 'Richa Arora', role: 'Co-founder and producer', email: 'richa@artistsatcore.com', photo: null, initials: 'RA' },
-  { name: 'Dheeraj Piplani', role: 'Co-founder and producer', email: 'dheeraj@artistsatcore.com', photo: null, initials: 'DP' },
+  {
+    name: 'Richa Arora', role: 'Co-founder and producer', email: 'richa@artistsatcore.com', photo: null,
+    bio: 'Where others see footage, Richa sees meaning. Richa began at ANI, made environment films at TERI, then spent 13 years at NDTV, where Richa was Group Head, On-Air Marketing and Promotions. A Chevening Scholar, Richa studied television journalism at Cardiff University and at IIMC, Delhi, and has won Promax Global and Promax Asia awards. At Artists at Core Films, Richa leads story, script and production.',
+  },
+  {
+    name: 'Dheeraj Piplani', role: 'Co-founder and director', email: 'dheeraj@artistsatcore.com', photo: null,
+    bio: 'Dheeraj has filmed governments, brands and human beings, and treats all three with equal seriousness. A former senior editor at Aaj Tak and Times Now, Dheeraj moved from the newsroom to documentaries in 2013. Dheeraj’s work has won awards at the World Media Festival in Germany and at Goafest. At Artists at Core Films, Dheeraj directs, on location and in the edit.',
+  },
 ];
+export const FOUNDERS_TOGETHER = 'Together they founded Artists at Core Films in 2017. Their Samarth by Hyundai documentaries won Best Social Awareness Campaign at the ITA Awards.';
 
 /** The crew at work: photos from the existing gallery. */
 export const TEAM_PHOTOS = [

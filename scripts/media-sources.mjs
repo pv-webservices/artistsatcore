@@ -3,29 +3,34 @@ const still = (name) => ({ name, trimBars: true, widths: [640, 1024, 1600], qual
 const bts = (name) => ({ name, widths: [480, 960, 1600], quality: 78 });
 const gen = (name) => ({ name, generated: true, widths: [640, 1024, 1536], quality: 80 });
 
-export const FILM_STILLS = [
-  'DLF-Emporio.png', 'Brookfield-Properties-in-India.png', 'Bill-Gates.png', 'Geetha-Saleesh-Hyundai-Film.png',
-  'Geetha-Saleesh-Samarth-by-Hyundai.png', 'Beyond-Duty.png', 'Beyond-the-Call-of-Duty.png', 'The-Strongest-Link.png',
-  'Swacch-Bharat.png', 'Naukri-RMS.png', 'Naukri-RMS-1.png', 'Nestle-Educate-A-GirlChild.png', 'Westin-Brand-Film.png',
-  'Westin-Brand-Film-1.png', 'Samsung-Anushka-Menon.png', 'Gazi-Khan-Barna-1.png', 'Gazi-Khan-Barna.png',
+/** The client's final artwork (23 Dec 2026): one 1920x1080 cover per film, named after the film's slug. */
+const FINAL_DIR = 'new material/23-12-2026 Content & doc';
+const final = (name, file, extra = {}) => ({ name, file: `${FINAL_DIR}/${file}.jpg.jpeg`, widths: [640, 1024, 1600, 1920], quality: 84, ...extra });
+export const FILM_COVERS = [
+  'ai-showreel', 'ai-short-film', 'ai-song', 'ai-promo', 'sheetal-devi', 'yogesh-kathuniya', 'beyond-the-call-of-duty',
+  'the-strongest-link', 'walmart-foundation-fpos', 'amfi-ek-hero-mujhme-bhi', 'amfi-hardesh-chawla',
+  'samarth-by-hyundai-geeta-rao', 'samarth-heroes-sumarty', 'samsung-solve-for-tomorrow', 'samarth-heroes-geetha-saleesh',
+  'pehchan-institute-badlaav-humse-hai', 'samsung-anushka-menon', 'naukri-rms', 'dlf-emporio',
+  'brookfield-properties-india-story', 'gates-foundation-every-life-counts', 'nestle-educate-the-girl-child',
+  'westin-brand-film', 'swachh-bharat-film-competition',
 ];
+const HOME_IMAGES = ['homepage-ai-studio', 'homepage-our-work', 'homepage-clients', 'homepage-about-us'];
 
-/** HD frames (1280px) taken from the films' own YouTube uploads, for films with no supplied still yet. */
-export const YT_STILLS = [
-  'hKTf4vDOjnE', 'iPdPGvGT3S8', 'xaNYbCmdhHA', 'rQAXccuL54E', 'jZmoNtU7DnA', 'OMskj5vWGdw', 'PmdEATRDIuM',
-  'oJ2DzrsQs6o', '1yH44MmODho', 'jQ05W0gJoxw', '8JsYj3YoxXg', '5j7zN_EsIaY', 'TpnRfO-JGao',
-].map((id) => `yt/${id}.jpg`);
+/** Text-free frames for the home hero. */
+const HERO_STILLS = ['Beyond-the-Call-of-Duty.png', 'Gazi-Khan-Barna-1.png', 'Geetha-Saleesh-Hyundai-Film.png', 'Westin-Brand-Film-1.png'];
+/** HD frames (1280px) taken from the films' own YouTube uploads. */
+const HERO_YT_STILLS = ['yt/iPdPGvGT3S8.jpg', 'yt/OMskj5vWGdw.jpg'];
 
+/**
+ * About Us, "Behind the scenes", in display order. The client asked for 19 photos to go and for the best 12 to 15
+ * of the rest to stay. The grid gives photos 1 and 8 a large tile, and 5 and 12 a wide one.
+ */
 export const BTS_PHOTOS = [
-  'BTS-1.jpeg', 'BTS-1.jpg', 'BTS-1.png', 'BTS-10.jpeg', 'BTS-10.jpg', 'BTS-10.png', 'BTS-11.jpeg', 'BTS-11.jpg',
-  'BTS-11.png', 'BTS-12-A.jpg', 'BTS-12.jpeg', 'BTS-12.jpg', 'BTS-13.jpg', 'BTS-13.png', 'BTS-14-1.jpg', 'BTS-14.jpg',
-  'BTS-15.jpg', 'BTS-16.jpg', 'BTS-17.jpg', 'BTS-18.jpg', 'BTS-19.jpg', 'BTS-2.jpeg', 'BTS-2.jpg', 'BTS-2.png',
-  'BTS-20-scaled.jpg', 'BTS-21-scaled.jpg', 'BTS-22.jpg', 'BTS-23.jpg', 'BTS-24.jpg', 'BTS-25-scaled.jpg',
-  'BTS-26-scaled.jpg', 'BTS-27-scaled.jpg', 'BTS-28-scaled.jpg', 'BTS-29-scaled.jpg', 'BTS-30-scaled.jpg',
-  'BTS-31-scaled.jpg', 'BTS-33.jpg', 'BTS-3.jpeg', 'BTS-3.jpg', 'BTS-3.png', 'BTS-4.jpeg', 'BTS-4.jpg', 'BTS-4.png',
-  'BTS-5.jpeg', 'BTS-5.jpg', 'BTS-5.png', 'BTS-6.jpeg', 'BTS-6.jpg', 'BTS-6.png', 'BTS-7.jpeg', 'BTS-7.jpg',
-  'BTS-7.png', 'BTS-8.jpeg', 'BTS-8.jpg', 'BTS-8.png', 'BTS-9.jpeg', 'BTS-9.jpg', 'BTS-9.png',
+  'BTS-3.jpeg', 'BTS-24.jpg', 'BTS-10.jpeg', 'BTS-18.jpg', 'BTS-19.jpg', 'BTS-12.jpeg', 'BTS-33.jpg', 'BTS-20-scaled.jpg',
+  'BTS-30-scaled.jpg', 'BTS-8.jpg', 'BTS-1.jpeg', 'BTS-5.jpg', 'BTS-5.jpeg', 'BTS-25-scaled.jpg', 'BTS-11.jpg',
 ];
+/** Used elsewhere on About Us: the intro image and the three team photos. */
+const ABOUT_PHOTOS = ['BTS-2.png', 'BTS-7.jpg', 'BTS-17.jpg', 'BTS-23.jpg'];
 
 /**
  * Client logos, from the uniform white logo pack (public/new material/all_30_logos/transparent_white).
@@ -67,9 +72,11 @@ export const CLIENT_LOGOS = {
 export const GENERATED = ['ai-hybrid', 'ai-studio', 'svc-post', 'svc-vr', 'svc-avatar'];
 
 export const MEDIA_SOURCES = [
-  ...FILM_STILLS.map(still),
-  ...YT_STILLS.map((name) => ({ ...still(name), widths: [640, 960, 1280] })),
-  ...BTS_PHOTOS.map(bts),
+  ...FILM_COVERS.map((slug) => final(`cover-${slug}`, slug, { share: true })),
+  ...HOME_IMAGES.map((name) => final(name, name)),
+  ...HERO_STILLS.map(still),
+  ...HERO_YT_STILLS.map((name) => ({ ...still(name), widths: [640, 960, 1280] })),
+  ...[...ABOUT_PHOTOS, ...BTS_PHOTOS].map(bts),
   ...Object.entries(CLIENT_LOGOS).map(([name, file]) => ({ name, file: `${LOGO_DIR}/${file}`, logo: true, width: 480 })),
   // The AI-generated illustrations are no longer placed on any page (the brief wants real film stills).
   // Add `...GENERATED.map(gen)` back here to bring them in again.

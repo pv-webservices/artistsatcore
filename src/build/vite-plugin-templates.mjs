@@ -50,22 +50,21 @@ export default function templates() {
   };
 }
 
-/** Dev-only stand-in for the PHP mail handler so the form can be tested locally. */
+/** Dev-only stand-in for the form service, so the form can be tested locally without sending email. */
 export function devContactApi() {
   return {
     name: 'aac-dev-contact',
     apply: 'serve',
     configureServer(server) {
-      server.middlewares.use('/api/contact.php', (req, res) => {
+      server.middlewares.use('/api/dev-enquiry', (req, res) => {
         if (req.method !== 'POST') {
           res.statusCode = 405;
           return res.end();
         }
-        let body = '';
-        req.on('data', (c) => (body += c));
+        req.resume();
         req.on('end', () => {
           res.setHeader('Content-Type', 'application/json');
-          res.end(JSON.stringify({ ok: true, dev: true, message: 'Thanks — your enquiry has been received.' }));
+          res.end(JSON.stringify({ success: 'true', dev: true }));
         });
       });
     },

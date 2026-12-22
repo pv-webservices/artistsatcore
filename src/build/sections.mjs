@@ -11,25 +11,28 @@ const ytHref = (f) => `https://www.youtube.com/watch?v=${f.id}${f.start ? `&t=${
 export const playAttrs = (f) =>
   `data-video="${f.id}"${f.start ? ` data-start="${f.start}"` : ''} data-caption="${esc(`${f.title} · ${f.client}`)}"`;
 
-/* ---------- Home hero: the showreel autoplays first, then film stills ---------- */
+/* ---------- Home hero: the text-free showreel (once SITE.showreel.background is set), then film stills ---------- */
 export function homeHero() {
   const reel = SITE.showreel;
   const stills = HERO_STILLS.map((s) => ({ ...s, film: filmBySlug(s.slug) }));
-  const slides = [
-    `<div class="hero__slide hero__slide--video is-active" data-hero-video="${reel.id}">
-      ${img(reel.poster, { alt: 'Opening frame of the Artists at Core showreel', sizes: '100vw', eager: true, priority: true, cls: 'hero__poster' })}
+  const hasReel = Boolean(reel.background);
+  const reelSlide = () => `<div class="hero__slide hero__slide--video is-active" data-hero-video="${reel.background}">
+      ${img(reel.poster, { alt: '', sizes: '100vw', eager: true, priority: true, cls: 'hero__poster' })}
       <div class="hero__yt" data-hero-yt></div>
-    </div>`,
-    ...stills.map((s) => `<div class="hero__slide">${img(s.img, { alt: '', sizes: '100vw', pos: s.pos || '' })}</div>`),
-  ].join('');
+    </div>`;
+  const stillSlide = (s, i) => {
+    const first = i === 0 && !hasReel;
+    return `<div class="hero__slide${first ? ' is-active' : ''}">${img(s.img, { alt: '', sizes: '100vw', pos: s.pos || '', eager: first, priority: first })}</div>`;
+  };
+  const slides = [...(hasReel ? [reelSlide()] : []), ...stills.map(stillSlide)].join('');
   const items = [
-    { title: 'Showreel', meta: 'Artists at Core Films', id: reel.id, caption: 'Showreel · Artists at Core Films' },
+    ...(hasReel ? [{ title: 'Showreel', meta: 'Artists at Core Films', id: reel.id, caption: 'Showreel · Artists at Core Films' }] : []),
     ...stills.map(({ film: f }) => ({ title: f.title, meta: f.client, id: f.id, start: f.start, caption: `${f.title} · ${f.client}` })),
   ];
   const dot = (m, i) =>
     `<button type="button" class="hero__dot${i === 0 ? ' is-active' : ''}" role="tab" aria-selected="${i === 0}" aria-label="${esc(m.title)}" data-hero-dot="${i}" data-title="${esc(m.title)}" data-meta="${esc(m.meta)}" data-id="${m.id}" data-start="${m.start || ''}" data-caption="${esc(m.caption)}"><i></i></button>`;
 
-  return `<section class="hero" data-hero aria-label="Showreel">
+  return `<section class="hero" data-hero aria-label="Featured films">
   <div class="hero__media">${slides}</div>
   <div class="hero__scrim" aria-hidden="true"></div>
   <div class="wrap hero__inner">
@@ -57,7 +60,7 @@ export function homeHero() {
 export function filmCard(f, { sizes = '(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 31vw', tag = 'h3', cls = '', group = '' } = {}) {
   return `<article class="fcard${cls ? ' ' + cls : ''}" data-cats="${f.cats.join(' ')}"${group ? ` data-group="${group}"` : ''} data-reveal>
   <a class="fcard__media" href="${filmHref(f)}" ${playAttrs(f)} aria-label="Play ${esc(f.title)}, ${esc(f.client)}">
-    ${img(f.img, { alt: `Still from ${f.title}`, sizes, pos: f.pos || '' })}
+    ${img(f.img, { alt: `Cover of ${f.title}`, sizes, pos: f.pos || '' })}
     <span class="fcard__play" aria-hidden="true">${ICONS.play}</span>
     ${f.duration ? `<span class="fcard__dur">${f.duration}</span>` : ''}
   </a>
