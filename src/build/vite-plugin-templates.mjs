@@ -1,50 +1,55 @@
 /**
- * Tiny build-time templating: replaces <!--@name {json}--> markers in HTML entry files
- * with the output of the matching render function. Output is plain static HTML (SEO-friendly).
+ * Build-time templating: replaces <!--@name {json}--> markers in the HTML entry files with the output of the
+ * matching function in compose.mjs. The result is plain static HTML (SEO-friendly).
  */
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { loadContent } from './load-content.mjs';
 
 const MARKER = /<!--@(\w+)(\s+\{[\s\S]*?\})?\s*-->/g;
-const MODULES = ['layout.mjs', 'sections.mjs', 'pages.mjs'];
+const SITE_URL = 'https://artistsatcore.com';
+const STATIC_PAGES = ['/', '/our-work/', '/clients/', '/about-us/', '/contact-us/'];
 
-async function loadRegistry(bust) {
-  const dir = path.resolve('src/build');
-  const mods = await Promise.all(
-    MODULES.map((m) => import(`${pathToFileURL(path.join(dir, m)).href}${bust ? `?t=${Date.now()}` : ''}`)),
-  );
-  return Object.assign({}, ...mods);
+function sitemap(films) {
+  const today = new Date().toISOString().slice(0, 10);
+  const urls = [...STATIC_PAGES, ...films.map((f) => `/our-work/${f.slug}/`)];
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${SITE_URL}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+</urlset>
+`;
 }
 
 export default function templates() {
-  let isDev = false;
+  let server = null;
+  /** In dev the modules go through Vite, so template edits show without a restart. */
+  const load = (file) => (server ? server.ssrLoadModule(`/${file}`) : import(pathToFileURL(path.resolve(file)).href));
+
   return {
     name: 'aac-templates',
-    configResolved(cfg) {
-      isDev = cfg.command === 'serve';
+    configureServer(s) {
+      server = s;
     },
-    handleHotUpdate({ file, server }) {
-      if (file.includes(`${path.sep}src${path.sep}build${path.sep}`) || file.endsWith('media.json') || file.replace(/\\/g, '/').includes('/src/build/')) {
-        server.ws.send({ type: 'full-reload' });
-      }
+    handleHotUpdate({ file, server: s }) {
+      if (file.replace(/\\/g, '/').includes('/src/build/')) s.ws.send({ type: 'full-reload' });
+    },
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap(loadContent().content.films) });
+      // The admin panel polls this to know when a published change has gone live.
+      this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ commit: process.env.VERCEL_GIT_COMMIT_SHA || 'local' }) });
     },
     transformIndexHtml: {
       order: 'pre',
       async handler(html) {
-        const registry = await loadRegistry(isDev);
-        const jobs = [];
-        html.replace(MARKER, (match, name, json) => {
-          jobs.push({ match, name, json });
-          return match;
+        if (!html.includes('<!--@')) return html;
+        const { applyContent } = await load('src/build/site-data.mjs');
+        const registry = await load('src/build/compose.mjs');
+        const { content, media } = loadContent();
+        applyContent(content, media);
+        return html.replace(MARKER, (match, name, json) => {
+          if (typeof registry[name] !== 'function') throw new Error(`Unknown template marker: ${name}`);
+          return registry[name](json ? JSON.parse(json.trim()) : undefined);
         });
-        let out = html;
-        for (const { match, name, json } of jobs) {
-          const fn = registry[name];
-          if (typeof fn !== 'function') throw new Error(`Unknown template marker: ${name}`);
-          const args = json ? JSON.parse(json.trim()) : undefined;
-          out = out.replace(match, () => fn(args));
-        }
-        return out;
       },
     },
   };
