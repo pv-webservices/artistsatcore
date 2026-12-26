@@ -4,17 +4,25 @@
  * into responsive WebP files in static/media, and writes src/data/media.json for the templates.
  * - Film stills: letterbox bars are detected and trimmed automatically. No grading is applied.
  * - Logos: recoloured to one ink colour, kept as alpha WebP, trimmed to content.
+ * - Images uploaded in the admin panel, and the site logo, icon and share picture entries, are kept as they are.
  * - Files in static/media that no source produces any more are removed.
  */
-import { mkdir, writeFile, readdir, rm } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, readdir, rm } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 import { MEDIA_SOURCES } from './media-sources.mjs';
+import { mediaFiles } from '../src/shared/content-utils.mjs';
 
 const ROOT = path.resolve('.');
 const OUT = path.join(ROOT, 'static', 'media');
 const MANIFEST = path.join(ROOT, 'src', 'data', 'media.json');
 const INK = [17, 17, 17];
+
+/** Entries this script does not produce from MEDIA_SOURCES: admin uploads (uploaded) and brand assets (kind). */
+async function keptEntries() {
+  const current = JSON.parse(await readFile(MANIFEST, 'utf8').catch(() => '{}'));
+  return Object.fromEntries(Object.entries(current).filter(([, m]) => m.uploaded || m.kind));
+}
 
 const slug = (name) =>
   name.toLowerCase().replace(/\.(png|jpe?g|webp)$/, (m) => (m === '.png' ? '-p' : m === '.jpeg' ? '-e' : ''))
@@ -97,7 +105,7 @@ async function processLogo(srcPath, name, { width = 480 }) {
 async function run() {
   await mkdir(OUT, { recursive: true });
   await mkdir(path.dirname(MANIFEST), { recursive: true });
-  const manifest = {};
+  const manifest = await keptEntries();
   const genDir = path.join(ROOT, 'assets-src', 'generated');
   const generated = new Set(await readdir(genDir).catch(() => []));
 
@@ -127,8 +135,7 @@ async function run() {
     .toFile(path.join(ROOT, 'static', 'og-image.jpg'));
 
   // Drop outputs that no source produces any more, so stale files are not deployed.
-  const keep = new Set(['logo.webp', 'logo.png', 'logo-ink.webp']);
-  Object.values(manifest).forEach((m) => (m.logo ? [`${m.slug}.webp`] : [...m.widths.map((w) => `${m.slug}-${w}.webp`), ...(m.share ? [m.share] : [])]).forEach((f) => keep.add(f)));
+  const keep = new Set(['logo.webp', 'logo.png', 'logo-ink.webp', ...Object.values(manifest).flatMap(mediaFiles)]);
   const stale = (await readdir(OUT)).filter((f) => !keep.has(f));
   await Promise.all(stale.map((f) => rm(path.join(OUT, f))));
   if (stale.length) console.log(`removed ${stale.length} stale files`);

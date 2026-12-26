@@ -21,11 +21,8 @@ const HERO_STILLS = ['Beyond-the-Call-of-Duty.png', 'Gazi-Khan-Barna-1.png', 'Ge
 /** HD frames (1280px) taken from the films' own YouTube uploads. */
 const HERO_YT_STILLS = ['yt/iPdPGvGT3S8.jpg', 'yt/OMskj5vWGdw.jpg'];
 
-/**
- * About Us, "Behind the scenes", in display order. The client asked for 19 photos to go and for the best 12 to 15
- * of the rest to stay. The grid gives photos 1 and 8 a large tile, and 5 and 12 a wide one.
- */
-export const BTS_PHOTOS = [
+/** About Us, "Behind the scenes". Which ones show, and their order, is set in the admin panel. */
+const BTS_PHOTOS = [
   'BTS-3.jpeg', 'BTS-24.jpg', 'BTS-10.jpeg', 'BTS-18.jpg', 'BTS-19.jpg', 'BTS-12.jpeg', 'BTS-33.jpg', 'BTS-20-scaled.jpg',
   'BTS-30-scaled.jpg', 'BTS-8.jpg', 'BTS-1.jpeg', 'BTS-5.jpg', 'BTS-5.jpeg', 'BTS-25-scaled.jpg', 'BTS-11.jpg',
 ];

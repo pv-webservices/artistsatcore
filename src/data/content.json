@@ -1,0 +1,1118 @@
+{
+  "settings": {
+    "name": "Artists at Core Films",
+    "short": "Artists at Core",
+    "tagline": "Non-fiction, brand films and end-to-end AI. One standard.",
+    "description": "Gurgaon film company making documentaries, brand films and ad films made end to end with AI.",
+    "logo": "site-logo",
+    "icon": "site-icon",
+    "shareImage": "share-default",
+    "address": {
+      "line": "B-503, Wembley Estate, Sector 49",
+      "city": "Gurgaon",
+      "region": "Haryana",
+      "postcode": "122018",
+      "mapQuery": "Wembley Estate, Sector 49, Gurugram, Haryana 122018"
+    },
+    "phones": [
+      "+91 98107 36701",
+      "+91 95600 54772"
+    ],
+    "emails": [
+      "dheeraj@artistsatcore.com",
+      "richa@artistsatcore.com"
+    ],
+    "whatsapp": {
+      "number": "+91 98107 36701",
+      "message": "Hi Artists at Core, I have a story to tell."
+    },
+    "social": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/company/13697874/"
+      },
+      {
+        "label": "Facebook",
+        "href": "https://www.facebook.com/profile.php?id=100064005909036"
+      },
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/artistsatcore"
+      }
+    ],
+    "enquiry": {
+      "to": "dheeraj@artistsatcore.com",
+      "cc": "richa@artistsatcore.com"
+    },
+    "copyright": "© 2026 Artists at Core Films. All rights reserved.",
+    "labels": {
+      "quote": "Get a quote",
+      "whatsapp": "WhatsApp us",
+      "allWork": "All our work",
+      "allClients": "All clients",
+      "studio": "Studio",
+      "call": "Call",
+      "email": "Email",
+      "follow": "Follow",
+      "openMap": "Open in Google Maps",
+      "top": "Back to top",
+      "playFilm": "Play film",
+      "moreFilms": "More films",
+      "watchYoutube": "Watch on YouTube",
+      "notPlaying": "Not playing? Watch on YouTube",
+      "factClient": "Client",
+      "factRole": "Our role",
+      "factFormat": "Format",
+      "factLength": "Length",
+      "factYear": "Year",
+      "factPlace": "Location"
+    }
+  },
+  "nav": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Our Work",
+      "href": "/our-work/"
+    },
+    {
+      "label": "Clients",
+      "href": "/clients/"
+    },
+    {
+      "label": "About Us",
+      "href": "/about-us/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact-us/"
+    }
+  ],
+  "quote": {
+    "hidden": false,
+    "title": "Have a story|*to tell?*",
+    "sub": "Tell us what you are making. We reply within one working day."
+  },
+  "home": {
+    "seo": {
+      "title": "Artists at Core Films | Non-fiction, Brand Films and AI, Gurgaon",
+      "desc": "Non-fiction, brand films and end-to-end AI. One standard. Documentaries, brand films and AI-led ads by ex-TV executives in Gurgaon, for Hyundai, Samsung, JioHotstar and more."
+    },
+    "hero": {
+      "kicker": "Artists at Core Films · Gurgaon",
+      "title": "Non-fiction, brand films|and end-to-end AI.|*One standard.*",
+      "button": "Watch with sound",
+      "showreel": "hKTf4vDOjnE",
+      "background": "",
+      "poster": "Beyond-the-Call-of-Duty.png",
+      "stills": [
+        {
+          "img": "Beyond-the-Call-of-Duty.png",
+          "pos": "50% 30%",
+          "slug": "beyond-the-call-of-duty"
+        },
+        {
+          "img": "yt/iPdPGvGT3S8.jpg",
+          "pos": "",
+          "slug": "ai-showreel"
+        },
+        {
+          "img": "yt/OMskj5vWGdw.jpg",
+          "pos": "50% 35%",
+          "slug": "sheetal-devi"
+        },
+        {
+          "img": "Gazi-Khan-Barna-1.png",
+          "pos": "",
+          "slug": "pehchan-institute-badlaav-humse-hai"
+        },
+        {
+          "img": "Geetha-Saleesh-Hyundai-Film.png",
+          "pos": "",
+          "slug": "samarth-heroes-geetha-saleesh"
+        },
+        {
+          "img": "Westin-Brand-Film-1.png",
+          "pos": "",
+          "slug": "westin-brand-film"
+        }
+      ]
+    },
+    "tiles": {
+      "hidden": false,
+      "items": [
+        {
+          "title": "AI Studio",
+          "line": "Ad films, brand films and campaigns, made end to end with AI and directed by people who know story.",
+          "href": "/our-work/?filter=ai#work",
+          "img": "homepage-ai-studio",
+          "pos": "",
+          "alt": "Frame from Rise of the Tigers, an AI promo: a rugby team walking out under stadium lights"
+        },
+        {
+          "title": "Our Work",
+          "line": "Documentaries, brand films and AI campaigns, all told with the same care.",
+          "href": "/our-work/",
+          "img": "homepage-our-work",
+          "pos": "",
+          "alt": "Still from Beyond the Call of Duty: Indian UN peacekeepers"
+        },
+        {
+          "title": "Clients",
+          "line": "They brought the brief. We found the story.",
+          "href": "/clients/",
+          "img": "homepage-clients",
+          "pos": "",
+          "alt": "Stills from the Walmart Foundation, Hyundai and Samsung films"
+        },
+        {
+          "title": "About Us",
+          "line": "Ex-TV executives making documentaries, brand films and AI-led ads.",
+          "href": "/about-us/",
+          "img": "homepage-about-us",
+          "pos": "",
+          "alt": "A camera rig on a crane at a stadium shoot"
+        }
+      ]
+    },
+    "latest": {
+      "hidden": false,
+      "title": "Latest films",
+      "films": [
+        "ai-showreel",
+        "sheetal-devi",
+        "walmart-foundation-fpos",
+        "samsung-solve-for-tomorrow",
+        "ai-short-film",
+        "amfi-ek-hero-mujhme-bhi"
+      ]
+    },
+    "band": {
+      "hidden": false,
+      "title": "Clients",
+      "logos": [
+        "logo-hyundai",
+        "logo-jiohotstar",
+        "logo-samsung",
+        "logo-gates",
+        "logo-microsoft",
+        "logo-network18",
+        "logo-walmart-foundation",
+        "logo-dlf",
+        "logo-ndtv",
+        "logo-unicef",
+        "logo-nestle",
+        "logo-airtel",
+        "logo-mea",
+        "logo-amex",
+        "logo-mfsh",
+        "logo-brookfield"
+      ]
+    }
+  },
+  "work": {
+    "seo": {
+      "title": "Our Work: AI, Non-fiction and Brand Films | Artists at Core Films",
+      "desc": "Documentaries, brand films and AI campaigns, all told with the same care. Films for Hyundai, Samsung, Walmart Foundation, AMFI, CNN-News18 and more."
+    },
+    "head": {
+      "crumb": "Our Work",
+      "title": "Documentaries, brand films|and AI campaigns.|*All told with the same care.*",
+      "lead": ""
+    },
+    "all": "All",
+    "filters": [
+      {
+        "label": "AI",
+        "key": "ai"
+      },
+      {
+        "label": "Non-fiction",
+        "key": "nonfiction"
+      },
+      {
+        "label": "Brand Films",
+        "key": "brand"
+      },
+      {
+        "label": "Government and Institutional",
+        "key": "gov"
+      }
+    ],
+    "groups": [
+      {
+        "title": "AI",
+        "key": "ai"
+      },
+      {
+        "title": "Non-fiction",
+        "key": "nonfiction"
+      },
+      {
+        "title": "Brand films",
+        "key": "brand"
+      },
+      {
+        "title": "Archive",
+        "key": "archive"
+      }
+    ],
+    "ai": {
+      "hidden": false,
+      "eyebrow": "AI Studio",
+      "title": "Made end to end with AI.|*Directed by people who know story.*",
+      "makeTitle": "What we make",
+      "make": [
+        "Ad films and campaigns",
+        "Short films and music videos",
+        "Explainers and multi-language versions"
+      ],
+      "stepsTitle": "How it works",
+      "steps": [
+        "Script",
+        "Look development",
+        "Generation",
+        "Edit",
+        "Sound and grade",
+        "Delivery in every format"
+      ]
+    }
+  },
+  "films": [
+    {
+      "title": "AI Showreel",
+      "slug": "ai-showreel",
+      "id": "iPdPGvGT3S8",
+      "img": "cover-ai-showreel",
+      "pos": "",
+      "client": "Artists at Core AI Studio",
+      "story": "Ad films, brand films and campaigns, made end to end with AI.",
+      "format": "Showreel",
+      "role": "Script, look development, generation, edit, sound and grade",
+      "duration": "1:54",
+      "year": 2026,
+      "place": "",
+      "group": "ai",
+      "cats": [
+        "ai"
+      ],
+      "uploaded": "2026-11-22T20:33:55-08:00",
+      "start": ""
+    },
+    {
+      "title": "The Healthy Herd",
+      "slug": "ai-short-film",
+      "id": "xaNYbCmdhHA",
+      "img": "cover-ai-short-film",
+      "pos": "",
+      "client": "Artists at Core AI Studio",
+      "story": "A short film made end to end with AI, directed by people who know story.",
+      "format": "Short film",
+      "role": "Script, look development, generation, edit, sound and grade",
+      "duration": "1:53",
+      "year": 2026,
+      "place": "",
+      "group": "ai",
+      "cats": [
+        "ai"
+      ],
+      "uploaded": "2026-11-22T20:38:34-08:00",
+      "start": ""
+    },
+    {
+      "title": "Banga Bagh",
+      "slug": "ai-song",
+      "id": "rQAXccuL54E",
+      "img": "cover-ai-song",
+      "pos": "",
+      "client": "Artists at Core AI Studio",
+      "story": "A music video made end to end with AI.",
+      "format": "Music video",
+      "role": "Script, look development, generation, edit, sound and grade",
+      "duration": "0:50",
+      "year": 2026,
+      "place": "",
+      "group": "ai",
+      "cats": [
+        "ai"
+      ],
+      "uploaded": "2026-11-22T20:42:22-08:00",
+      "start": ""
+    },
+    {
+      "title": "Rise of the Tigers",
+      "slug": "ai-promo",
+      "id": "jZmoNtU7DnA",
+      "img": "cover-ai-promo",
+      "pos": "",
+      "client": "Artists at Core AI Studio",
+      "story": "A 40-second promo made end to end with AI.",
+      "format": "Promo",
+      "role": "Script, look development, generation, edit, sound and grade",
+      "duration": "0:40",
+      "year": 2026,
+      "place": "",
+      "group": "ai",
+      "cats": [
+        "ai"
+      ],
+      "uploaded": "2026-11-22T20:44:20-08:00",
+      "start": ""
+    },
+    {
+      "title": "Sheetal Devi",
+      "slug": "sheetal-devi",
+      "id": "OMskj5vWGdw",
+      "img": "cover-sheetal-devi",
+      "pos": "",
+      "client": "Hyundai",
+      "story": "The story of an archer and her aim. We filmed it with empathy, so her talent leads and labels stay out of the way.",
+      "format": "Documentary",
+      "role": "Production",
+      "duration": "19:15",
+      "year": 2024,
+      "place": "",
+      "group": "nonfiction",
+      "cats": [
+        "nonfiction"
+      ],
+      "uploaded": "2024-09-10T01:20:12-07:00",
+      "start": ""
+    },
+    {
+      "title": "Flight of Faith: Yogesh Kathuniya",
+      "slug": "yogesh-kathuniya",
+      "id": "PmdEATRDIuM",
+      "img": "cover-yogesh-kathuniya",
+      "pos": "",
+      "client": "Hyundai",
+      "story": "The journey of Paralympic discus thrower Yogesh Kathuniya.",
+      "format": "Documentary",
+      "role": "Production",
+      "duration": "22:36",
+      "year": 2024,
+      "place": "",
+      "group": "nonfiction",
+      "cats": [
+        "nonfiction"
+      ],
+      "uploaded": "2024-02-28T06:55:39-08:00",
+      "start": ""
+    },
+    {
+      "title": "Beyond the Call of Duty",
+      "slug": "beyond-the-call-of-duty",
+      "id": "UydFmYCLmxE",
+      "img": "cover-beyond-the-call-of-duty",
+      "pos": "",
+      "client": "Indian Peacekeepers at the UN",
+      "story": "Indian peacekeepers at work across four continents. We travelled with the story by helicopter, by river and on foot.",
+      "format": "Documentary",
+      "role": "Production",
+      "duration": "30:27",
+      "year": 2020,
+      "place": "",
+      "group": "nonfiction",
+      "cats": [
+        "nonfiction",
+        "gov"
+      ],
+      "uploaded": "2020-03-17T05:36:37-07:00",
+      "start": ""
+    },
+    {
+      "title": "The Strongest Link: Women Warriors of Chandmari",
+      "slug": "the-strongest-link",
+      "id": "quzpjhlsvIU",
+      "img": "cover-the-strongest-link",
+      "pos": "",
+      "client": "CNN-News18",
+      "story": "The women warriors of Chandmari, for CNN-News18.",
+      "format": "Documentary",
+      "role": "Production",
+      "duration": "22:02",
+      "year": 2021,
+      "place": "",
+      "group": "nonfiction",
+      "cats": [
+        "nonfiction"
+      ],
+      "uploaded": "2021-06-24T04:11:38-07:00",
+      "start": ""
+    },
+    {
+      "title": "Cultivating a Culture of Prosperity through FPOs",
+      "slug": "walmart-foundation-fpos",
+      "id": "oJ2DzrsQs6o",
+      "img": "cover-walmart-foundation-fpos",
+      "pos": "",
+      "client": "Walmart Foundation × S M Sehgal Foundation",
+      "story": "From Kolar to Prayagraj, women farmers show what can change when a community grows and earns together.",
+      "format": "Brand film",
+      "role": "Production",
+      "duration": "5:33",
+      "year": 2025,
+      "place": "Kolar and Prayagraj (Allahabad)",
+      "group": "brand",
+      "cats": [
+        "brand",
+        "gov"
+      ],
+      "uploaded": "2026-11-22T02:56:05-08:00",
+      "start": ""
+    },
+    {
+      "title": "Ek Hero Mujhme Bhi",
+      "slug": "amfi-ek-hero-mujhme-bhi",
+      "id": "1yH44MmODho",
+      "img": "cover-amfi-ek-hero-mujhme-bhi",
+      "pos": "",
+      "client": "AMFI · Network18",
+      "story": "180 films in five months, across 10 states and 10 languages. Real people, real struggles, and how they still made investing a priority.",
+      "format": "Brand film",
+      "role": "Production",
+      "duration": "1:30",
+      "year": 2025,
+      "place": "",
+      "group": "brand",
+      "cats": [
+        "brand"
+      ],
+      "uploaded": "2026-11-22T02:59:55-08:00",
+      "start": ""
+    },
+    {
+      "title": "Nivesh Ka Sahi Kadam",
+      "slug": "amfi-hardesh-chawla",
+      "id": "jQ05W0gJoxw",
+      "img": "cover-amfi-hardesh-chawla",
+      "pos": "",
+      "client": "AMFI · CNBC-TV18",
+      "story": "180 films in five months, across 10 states and 10 languages. Real people, real struggles, and how they still made investing a priority.",
+      "format": "Brand film",
+      "role": "Production",
+      "duration": "1:00",
+      "year": 2025,
+      "place": "",
+      "group": "brand",
+      "cats": [
+        "brand"
+      ],
+      "uploaded": "2026-11-22T03:02:47-08:00",
+      "start": ""
+    },
+    {
+      "title": "Samarth by Hyundai with Geeta Rao",
+      "slug": "samarth-by-hyundai-geeta-rao",
+      "id": "8JsYj3YoxXg",
+      "img": "cover-samarth-by-hyundai-geeta-rao",
+      "pos": "",
+      "client": "Hyundai · NDTV Profit",
+      "story": "Samarth by Hyundai with Geeta Rao, on NDTV Profit.",
+      "format": "Brand film",
+      "role": "Production",
+      "duration": "1:36",
+      "year": 2024,
+      "place": "",
+      "group": "brand",
+      "cats": [
+        "brand"
+      ],
+      "uploaded": "2026-11-22T03:10:02-08:00",
+      "start": ""
+    },
+    {
+      "title": "Samarth Heroes: Sumarty",
+      "slug": "samarth-heroes-sumarty",
+      "id": "5j7zN_EsIaY",
+      "img": "cover-samarth-heroes-sumarty",
+      "pos": "",
+      "client": "Hyundai",
+      "story": "Rising above and breaking barriers with Sumarty.",
+      "format": "Brand film",
+      "role": "Production",
+      "duration": "1:31",
+      "year": 2024,
+      "place": "",
+      "group": "brand",
+      "cats": [
+        "brand"
+      ],
+      "uploaded": "2026-11-22T03:15:22-08:00",
+      "start": ""
+    },
+    {
+      "title": "Solve for Tomorrow",
+      "slug": "samsung-solve-for-tomorrow",
+      "id": "TpnRfO-JGao",
+      "img": "cover-samsung-solve-for-tomorrow",
+      "pos": "",
+      "client": "Samsung",
+      "story": "Young innovators with ideas for real problems. We filmed these rising stars while their journeys were still unfolding.",
+      "format": "Brand film",
+      "role": "Production",
+      "duration": "1:58",
+      "year": 2025,
+      "place": "",
+      "group": "brand",
+      "cats": [
+        "brand"
+      ],
+      "uploaded": "2025-01-23T19:03:45-08:00",
+      "start": ""
+    },
+    {
+      "title": "Samarth Heroes: Geetha Saleesh",
+      "slug": "samarth-heroes-geetha-saleesh",
+      "id": "IcEaD0Db1wA",
+      "img": "cover-samarth-heroes-geetha-saleesh",
+      "pos": "",
+      "client": "Hyundai",
+      "story": "The story of a founder and the business she built. We let her ambition and her work do the talking.",
+      "format": "Brand film",
+      "role": "Production",
+      "duration": "1:32",
+      "year": 2024,
+      "place": "",
+      "group": "brand",
+      "cats": [
+        "brand"
+      ],
+      "uploaded": "2024-05-17T00:58:23-07:00",
+      "start": ""
+    },
+    {
+      "title": "Pehchan Institute · Badlaav Humse Hai",
+      "slug": "pehchan-institute-badlaav-humse-hai",
+      "id": "0ViFQ-YS05Y",
+      "img": "cover-pehchan-institute-badlaav-humse-hai",
+      "pos": "",
+      "client": "AU Small Finance Bank × Network18",
+      "story": "Badlaav Humse Hai, season 2, for AU Small Finance Bank and Network18.",
+      "format": "Branded series",
+      "role": "Production",
+      "duration": "3:40",
+      "year": 2023,
+      "place": "",
+      "group": "brand",
+      "cats": [
+        "brand"
+      ],
+      "uploaded": "2023-12-23T00:58:25-08:00",
+      "start": ""
+    },
+    {
+      "title": "Anushka Menon",
+      "slug": "samsung-anushka-menon",
+      "id": "YOcGgzZe3i0",
+      "img": "cover-samsung-anushka-menon",
+      "pos": "",
+      "client": "Samsung",
+      "story": "An ad film for Samsung.",
+      "format": "Ad film",
+      "role": "Production",
+      "duration": "0:30",
+      "year": 2016,
+      "place": "",
+      "group": "brand",
+      "cats": [
+        "brand"
+      ],
+      "uploaded": "2016-08-26T03:33:21-07:00",
+      "start": ""
+    },
+    {
+      "title": "Naukri RMS",
+      "slug": "naukri-rms",
+      "id": "IhMZcKbwltM",
+      "img": "cover-naukri-rms",
+      "pos": "",
+      "client": "Naukri",
+      "story": "A new-age recruitment solution, explained.",
+      "format": "Product film",
+      "role": "Production",
+      "duration": "2:06",
+      "year": 2018,
+      "place": "",
+      "group": "brand",
+      "cats": [
+        "brand"
+      ],
+      "uploaded": "2018-04-30T02:22:09-07:00",
+      "start": ""
+    },
+    {
+      "title": "DLF Emporio",
+      "slug": "dlf-emporio",
+      "id": "Ygbw4mHHOIk",
+      "img": "cover-dlf-emporio",
+      "pos": "",
+      "client": "DLF",
+      "story": "A brand film for DLF Emporio.",
+      "format": "Brand film",
+      "role": "Production",
+      "duration": "0:30",
+      "year": 2016,
+      "place": "",
+      "group": "archive",
+      "cats": [
+        "brand"
+      ],
+      "uploaded": "2016-08-26T03:33:56-07:00",
+      "start": ""
+    },
+    {
+      "title": "Brookfield Properties India Story",
+      "slug": "brookfield-properties-india-story",
+      "id": "-rla1RaliOU",
+      "img": "cover-brookfield-properties-india-story",
+      "pos": "",
+      "client": "Brookfield Properties",
+      "story": "The India story of Brookfield Properties and Candor TechSpace.",
+      "format": "Corporate film",
+      "role": "Production",
+      "duration": "2:10",
+      "year": 2020,
+      "place": "",
+      "group": "archive",
+      "cats": [
+        "brand"
+      ],
+      "uploaded": "2020-04-02T22:32:59-07:00",
+      "start": ""
+    },
+    {
+      "title": "Every Life Counts",
+      "slug": "gates-foundation-every-life-counts",
+      "id": "-is80pYdO7A",
+      "img": "cover-gates-foundation-every-life-counts",
+      "pos": "",
+      "client": "Bill & Melinda Gates Foundation",
+      "story": "Every Life Counts, for the Bill & Melinda Gates Foundation.",
+      "format": "Impact film",
+      "role": "Production",
+      "duration": "1:15",
+      "year": 2016,
+      "place": "",
+      "group": "archive",
+      "cats": [
+        "gov"
+      ],
+      "uploaded": "2016-08-26T03:34:34-07:00",
+      "start": 11
+    },
+    {
+      "title": "#EducateTheGirlChild",
+      "slug": "nestle-educate-the-girl-child",
+      "id": "-B2Kn2mtPeM",
+      "img": "cover-nestle-educate-the-girl-child",
+      "pos": "",
+      "client": "Nestlé",
+      "story": "A campaign for Nestlé on educating the girl child.",
+      "format": "Campaign",
+      "role": "Production",
+      "duration": "0:45",
+      "year": 2018,
+      "place": "",
+      "group": "archive",
+      "cats": [
+        "brand"
+      ],
+      "uploaded": "2018-03-10T17:14:42-08:00",
+      "start": ""
+    },
+    {
+      "title": "Westin Brand Film",
+      "slug": "westin-brand-film",
+      "id": "idxIaUF3Pg0",
+      "img": "cover-westin-brand-film",
+      "pos": "",
+      "client": "Westin",
+      "story": "A brand film for Westin.",
+      "format": "Brand film",
+      "role": "Production",
+      "duration": "0:30",
+      "year": 2017,
+      "place": "",
+      "group": "archive",
+      "cats": [
+        "brand"
+      ],
+      "uploaded": "2017-01-24T23:07:06-08:00",
+      "start": ""
+    },
+    {
+      "title": "Swachh Bharat Film Competition",
+      "slug": "swachh-bharat-film-competition",
+      "id": "IgIMKZ9oFgI",
+      "img": "cover-swachh-bharat-film-competition",
+      "pos": "",
+      "client": "PIB India · ft. Amitabh Bachchan",
+      "story": "The Swachh Bharat Film Competition, featuring Amitabh Bachchan.",
+      "format": "Campaign",
+      "role": "Production",
+      "duration": "1:07",
+      "year": 2016,
+      "place": "",
+      "group": "archive",
+      "cats": [
+        "gov"
+      ],
+      "uploaded": "2016-08-18T04:57:29-07:00",
+      "start": ""
+    }
+  ],
+  "clients": {
+    "seo": {
+      "title": "Clients | Artists at Core Films",
+      "desc": "They brought the brief. We found the story. Brands, broadcasters, foundations and government clients of Artists at Core Films."
+    },
+    "head": {
+      "crumb": "Clients",
+      "title": "They brought the brief.|*We found the story.*",
+      "lead": ""
+    },
+    "groups": [
+      {
+        "title": "Brands",
+        "logos": [
+          {
+            "img": "logo-hyundai",
+            "name": "Hyundai"
+          },
+          {
+            "img": "logo-samsung",
+            "name": "Samsung"
+          },
+          {
+            "img": "logo-microsoft",
+            "name": "Microsoft"
+          },
+          {
+            "img": "logo-nestle",
+            "name": "Nestlé"
+          },
+          {
+            "img": "logo-dlf",
+            "name": "DLF"
+          },
+          {
+            "img": "logo-brookfield",
+            "name": "Brookfield Properties"
+          },
+          {
+            "img": "logo-airtel",
+            "name": "Airtel"
+          },
+          {
+            "img": "logo-amex",
+            "name": "American Express"
+          },
+          {
+            "img": "logo-abinbev",
+            "name": "AB InBev"
+          },
+          {
+            "img": "logo-naukri",
+            "name": "Naukri.com"
+          },
+          {
+            "img": "logo-au",
+            "name": "AU Small Finance Bank"
+          },
+          {
+            "img": "logo-star-health",
+            "name": "Star Health Insurance"
+          },
+          {
+            "img": "logo-1finance",
+            "name": "1 Finance"
+          },
+          {
+            "img": "logo-binance",
+            "name": "Binance"
+          },
+          {
+            "img": "logo-sii",
+            "name": "Serum Institute of India"
+          },
+          {
+            "img": "logo-hakuhodo",
+            "name": "Hakuhodo"
+          },
+          {
+            "img": "logo-matrix",
+            "name": "Matrix"
+          }
+        ]
+      },
+      {
+        "title": "Broadcasters and Platforms",
+        "logos": [
+          {
+            "img": "logo-jiohotstar",
+            "name": "JioHotstar"
+          },
+          {
+            "img": "logo-network18",
+            "name": "Network18"
+          },
+          {
+            "img": "logo-news18",
+            "name": "News18 Network"
+          },
+          {
+            "img": "logo-ndtv",
+            "name": "NDTV"
+          },
+          {
+            "img": "logo-viacom18",
+            "name": "Viacom18"
+          },
+          {
+            "img": "logo-voot",
+            "name": "Voot"
+          }
+        ]
+      },
+      {
+        "title": "Foundations and Institutions",
+        "logos": [
+          {
+            "img": "logo-gates",
+            "name": "Bill & Melinda Gates Foundation"
+          },
+          {
+            "img": "logo-unicef",
+            "name": "UNICEF"
+          },
+          {
+            "img": "logo-walmart-foundation",
+            "name": "Walmart Foundation"
+          },
+          {
+            "img": "logo-mfsh",
+            "name": "AMFI · Mutual Funds Sahi Hai"
+          }
+        ]
+      },
+      {
+        "title": "Government",
+        "logos": [
+          {
+            "img": "logo-mea",
+            "name": "Ministry of External Affairs"
+          },
+          {
+            "img": "logo-un-peacekeeping",
+            "name": "United Nations Peacekeeping"
+          }
+        ]
+      }
+    ]
+  },
+  "about": {
+    "seo": {
+      "title": "About Us: Ex-TV Executives, Storytellers First | Artists at Core Films",
+      "desc": "Artists at Core Films was founded by Richa Arora and Dheeraj Piplani, award-winning ex-TV executives. Documentaries for streaming, brand films and ad films made end to end with AI."
+    },
+    "head": {
+      "crumb": "About Us",
+      "title": "Ex-TV executives.|*Storytellers first.*",
+      "lead": ""
+    },
+    "intro": {
+      "hidden": false,
+      "body": "Artists at Core Films was founded by Richa Arora and Dheeraj Piplani, award-winning ex-TV executives. Today we make documentaries for streaming, brand films for some of India’s biggest names, and ad films made end to end with AI.",
+      "img": "BTS-2.png",
+      "alt": "A camera rig on a crane at a stadium shoot"
+    },
+    "founders": {
+      "hidden": false,
+      "title": "Founders",
+      "items": [
+        {
+          "name": "Richa Arora",
+          "role": "Co-founder and producer",
+          "photo": "",
+          "bio": "Where others see footage, Richa sees meaning. Richa began at ANI, made environment films at TERI, then spent 13 years at NDTV, where Richa was Group Head, On-Air Marketing and Promotions. A Chevening Scholar, Richa studied television journalism at Cardiff University and at IIMC, Delhi, and has won Promax Global and Promax Asia awards. At Artists at Core Films, Richa leads story, script and production.",
+          "email": "richa@artistsatcore.com"
+        },
+        {
+          "name": "Dheeraj Piplani",
+          "role": "Co-founder and director",
+          "photo": "",
+          "bio": "Dheeraj has filmed governments, brands and human beings, and treats all three with equal seriousness. A former senior editor at Aaj Tak and Times Now, Dheeraj moved from the newsroom to documentaries in 2013. Dheeraj’s work has won awards at the World Media Festival in Germany and at Goafest. At Artists at Core Films, Dheeraj directs, on location and in the edit.",
+          "email": "dheeraj@artistsatcore.com"
+        }
+      ],
+      "together": "Together they founded Artists at Core Films in 2017. Their Samarth by Hyundai documentaries won Best Social Awareness Campaign at the ITA Awards."
+    },
+    "team": {
+      "hidden": false,
+      "title": "The team",
+      "aside": "Film fanatics, designers and seasoned producers, on set and on location across India.",
+      "photos": [
+        {
+          "img": "BTS-7.jpg",
+          "alt": "The Artists at Core team with UN peacekeepers on location"
+        },
+        {
+          "img": "BTS-17.jpg",
+          "alt": "The crew on set with Amitabh Bachchan"
+        },
+        {
+          "img": "BTS-23.jpg",
+          "alt": "The crew filming an interview inside an office"
+        }
+      ]
+    },
+    "bts": {
+      "hidden": false,
+      "title": "Behind the scenes",
+      "aside": "Studios and stadiums, deserts and Himalayan villages.",
+      "photos": [
+        {
+          "img": "BTS-3.jpeg",
+          "alt": ""
+        },
+        {
+          "img": "BTS-24.jpg",
+          "alt": ""
+        },
+        {
+          "img": "BTS-10.jpeg",
+          "alt": ""
+        },
+        {
+          "img": "BTS-18.jpg",
+          "alt": ""
+        },
+        {
+          "img": "BTS-19.jpg",
+          "alt": ""
+        },
+        {
+          "img": "BTS-12.jpeg",
+          "alt": ""
+        },
+        {
+          "img": "BTS-33.jpg",
+          "alt": ""
+        },
+        {
+          "img": "BTS-20-scaled.jpg",
+          "alt": ""
+        },
+        {
+          "img": "BTS-30-scaled.jpg",
+          "alt": ""
+        },
+        {
+          "img": "BTS-8.jpg",
+          "alt": ""
+        },
+        {
+          "img": "BTS-1.jpeg",
+          "alt": ""
+        },
+        {
+          "img": "BTS-5.jpg",
+          "alt": ""
+        },
+        {
+          "img": "BTS-5.jpeg",
+          "alt": ""
+        },
+        {
+          "img": "BTS-25-scaled.jpg",
+          "alt": ""
+        },
+        {
+          "img": "BTS-11.jpg",
+          "alt": ""
+        }
+      ]
+    }
+  },
+  "contact": {
+    "seo": {
+      "title": "Contact | Artists at Core Films, Gurgaon",
+      "desc": "Have a story to tell? Call +91 98107 36701, email dheeraj@artistsatcore.com or send your brief to Artists at Core Films, Sector 49, Gurgaon."
+    },
+    "head": {
+      "crumb": "Contact",
+      "title": "Have a story|*to tell?*",
+      "lead": ""
+    },
+    "form": {
+      "name": "Name",
+      "company": "Company",
+      "email": "Email",
+      "phone": "Phone",
+      "making": "What are you making?",
+      "makingOptions": [
+        "AI",
+        "Non-fiction",
+        "Brand film",
+        "Other"
+      ],
+      "timeline": "Timeline",
+      "timelinePlaceholder": "When do you need it?",
+      "timelines": [
+        "As soon as possible",
+        "Within a month",
+        "One to three months",
+        "Later this year",
+        "Not sure yet"
+      ],
+      "message": "Message",
+      "messagePlaceholder": "The story, the audience, any references…",
+      "button": "Send",
+      "note": "We reply within one working day.",
+      "success": "Your story is with us and we will be in touch within one working day."
+    },
+    "map": {
+      "hidden": false
+    },
+    "faq": {
+      "hidden": false,
+      "title": "Questions",
+      "items": [
+        {
+          "q": "Where are you based?",
+          "a": "Our studio is in Sector 49, Gurgaon. We shoot across Delhi NCR and all of India."
+        },
+        {
+          "q": "What do you make?",
+          "a": "Documentaries and non-fiction for streaming and broadcast, brand films, and ad films and campaigns made end to end with AI."
+        },
+        {
+          "q": "How do your AI films work?",
+          "a": "Script, look development, generation, edit, sound and grade, then delivery in every format. People who know story direct every frame."
+        },
+        {
+          "q": "What does a film cost?",
+          "a": "It depends on the format, length and how much of it is shot or generated. Send us your brief and we will share a clear quote."
+        },
+        {
+          "q": "How long does a film take?",
+          "a": "It depends on the format and length. We share a clear timeline with every quote."
+        }
+      ]
+    }
+  },
+  "notFound": {
+    "seo": {
+      "title": "Page not found | Artists at Core Films",
+      "desc": "The page you were looking for could not be found."
+    },
+    "head": {
+      "crumb": "404",
+      "title": "Scene|*missing.*",
+      "lead": "The page you were looking for could not be found. [Watch our work](/our-work/) or go [back home](/)."
+    }
+  }
+}

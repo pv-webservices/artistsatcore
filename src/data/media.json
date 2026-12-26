@@ -810,6 +810,27 @@
   ],
   "logo": true
  },
+ "share-default": {
+  "kind": "share",
+  "w": 1200,
+  "h": 630,
+  "share": "/og-image.jpg"
+ },
+ "site-icon": {
+  "kind": "icon",
+  "w": 180,
+  "h": 180,
+  "small": "/favicon-32.png",
+  "large": "/apple-touch-icon.png"
+ },
+ "site-logo": {
+  "kind": "brand",
+  "w": 360,
+  "h": 205,
+  "ink": "/media/logo-ink.webp",
+  "light": "/media/logo.webp",
+  "png": "/media/logo.png"
+ },
  "Westin-Brand-Film-1.png": {
   "slug": "westin-brand-film-1-p",
   "w": 1600,

@@ -149,22 +149,24 @@ const RULES = {
   message: (v) => (v.trim().length >= 10 ? '' : 'Tell us a little about the story (at least 10 characters).'),
 };
 
-const MAKING_LABELS = { ai: 'AI', 'non-fiction': 'Non-fiction', 'brand-film': 'Brand film', other: 'Other' };
+const escapeHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-function mailtoFallback(data) {
+/** The label the visitor saw next to the option they picked. */
+const makingLabel = (form) => qs('input[name="making"]:checked', form)?.closest('label')?.textContent.trim() || '-';
+
+function mailtoFallback(data, to, making) {
   const body = [
     `Name: ${data.name}`, `Company: ${data.company || '-'}`, `Email: ${data.email}`, `Phone: ${data.phone || '-'}`,
-    `Making: ${MAKING_LABELS[data.making] || '-'}`, `Timeline: ${data.timeline || '-'}`, '', data.message,
+    `Making: ${making}`, `Timeline: ${data.timeline || '-'}`, '', data.message,
   ].join('\n');
-  return `mailto:dheeraj@artistsatcore.com?cc=richa@artistsatcore.com&subject=${encodeURIComponent('A story to tell: enquiry from the website')}&body=${encodeURIComponent(body)}`;
+  return `mailto:${to}?${data._cc ? `cc=${data._cc}&` : ''}subject=${encodeURIComponent('A story to tell: enquiry from the website')}&body=${encodeURIComponent(body)}`;
 }
 
 /** The form service. In dev a local stand-in answers, so testing never emails the client. */
 const enquiryEndpoint = (form) => (import.meta.env.DEV ? '/api/dev-enquiry' : form.dataset.endpoint);
 
 /** What lands in the inbox: readable labels, the visitor's address as reply-to, and a subject that names them. */
-const enquiryPayload = (data) => {
-  const making = MAKING_LABELS[data.making] || '-';
+const enquiryPayload = (data, making) => {
   return {
     Name: data.name, Company: data.company || '-', email: data.email, Phone: data.phone || '-',
     Making: making, Timeline: data.timeline || '-', Message: data.message,
@@ -215,25 +217,30 @@ export function initForm() {
     }
 
     const data = Object.fromEntries(new FormData(form).entries());
+    const making = makingLabel(form);
+    const buttonLabel = qs('.btn__label', submit);
+    const buttonText = buttonLabel.textContent;
     submit.setAttribute('data-loading', '');
-    qs('.btn__label', submit).textContent = 'Sending…';
+    buttonLabel.textContent = 'Sending…';
     status.innerHTML = '';
     try {
       const res = await fetch(enquiryEndpoint(form), {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(enquiryPayload(data)),
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(enquiryPayload(data, making)),
       });
       const json = await res.json().catch(() => null);
       // FormSubmit answers 200 with success: "false" when an address is not activated yet.
       if (!res.ok || String(json?.success) !== 'true') throw new Error(json?.message || `HTTP ${res.status}`);
       form.reset();
-      const first = data.name.split(' ')[0].replace(/[<>&"]/g, '');
-      status.innerHTML = `<p class="ok">Thank you, ${first}. Your story is with us and we will be in touch within one working day.</p>`;
+      const first = escapeHtml(data.name.trim().split(' ')[0]);
+      status.innerHTML = `<p class="ok">Thank you, ${first}. ${escapeHtml(form.dataset.success)}</p>`;
     } catch (err) {
       console.error('Enquiry not sent:', err.message);
-      status.innerHTML = `<p class="err">We couldn't send your message just now. Please <a href="${mailtoFallback(data)}">email it to us instead</a> or call <a href="tel:+919810736701">+91 98107 36701</a>.</p>`;
+      const { to, phone } = form.dataset;
+      const call = phone ? ` or call <a href="tel:${phone.replace(/[^\d+]/g, '')}">${escapeHtml(phone)}</a>` : '';
+      status.innerHTML = `<p class="err">We couldn't send your message just now. Please <a href="${escapeHtml(mailtoFallback(data, to, making))}">email it to us instead</a>${call}.</p>`;
     } finally {
       submit.removeAttribute('data-loading');
-      qs('.btn__label', submit).textContent = 'Send';
+      buttonLabel.textContent = buttonText;
     }
   });
 }
