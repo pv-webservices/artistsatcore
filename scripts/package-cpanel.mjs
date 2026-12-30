@@ -1,6 +1,5 @@
 /**
  * Packs the built site for a cPanel host. Run it with: npm run package:cpanel
- * With --site-only it stops after release/site, the folder that scripts/deploy-cpanel.mjs uploads.
  * release/site-1.zip, site-2.zip...  unpack inside public_html (in parts, so each upload stays small)
  * release/admin-api.zip              unpack in its own folder outside public_html, then add it under Setup Node.js App
  */
@@ -71,7 +70,5 @@ async function zipAll() {
 }
 
 await packSite();
-if (!process.argv.includes('--site-only')) {
-  await packAdminApi();
-  await zipAll();
-}
+await packAdminApi();
+await zipAll();

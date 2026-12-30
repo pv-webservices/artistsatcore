@@ -15,7 +15,6 @@
     "package:cpanel": "vite build && node scripts/package-cpanel.mjs"
   },
   "devDependencies": {
-    "basic-ftp": "6.2.8",
     "vite": "^8.3.8"
   },
   "dependencies": {

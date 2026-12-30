@@ -3,11 +3,6 @@ Options -Indexes
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 
-# The file list that scripts/deploy-cpanel.mjs keeps
-<FilesMatch "^\.ht">
-  Require all denied
-</FilesMatch>
-
 RewriteEngine On
 
 # One address: https, without www. Certificate checks must stay reachable over http.

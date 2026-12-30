@@ -208,7 +208,7 @@ async function sendPublish(note) {
 async function watchDeploy(commit) {
   const say = (text) => { ui.liveNote = text; drawBar(); };
   if (commit === 'local') { say('Saved to the project files'); toast('Saved to the project files on this computer.'); return; }
-  say('Published. The live site updates in a few minutes…');
+  say('Published. Waiting for the live site to update…');
   const until = Date.now() + DEPLOY_WAIT_MS;
   ui.watching = commit;
   while (Date.now() < until && ui.watching === commit) {
