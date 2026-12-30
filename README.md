@@ -31,7 +31,7 @@ The old URLs (services, AI page, gallery, government and branded-content pages) 
 
 - Pages are listed on the left. Clicking anything in the preview opens its field.
 - Items can be added, reordered and deleted, and most sections can be removed and put back. Undo works for all of it.
-- Edits stay in that browser until **Publish**. Publishing makes one commit on GitHub, and Vercel then rebuilds the site.
+- Edits stay in that browser until **Publish**. Publishing makes one commit on GitHub, and the site is then rebuilt and updated.
 - **History** opens an earlier version of the content. It goes live only when published.
 - If two people edit at once, the second one gets the first one's changes merged in and publishes again.
 
@@ -51,6 +51,19 @@ The old URLs (services, AI page, gallery, government and branded-content pages) 
 To change a password, run step 1 again and replace that person's part of `ADMIN_USERS`.
 
 In `npm run dev` the panel needs only the first two, in `.env.local`. There, Publish writes straight to the project files and commits nothing.
+
+### Hosting on cPanel (Hostingial)
+The site also runs on ordinary cPanel hosting. `hosting/cpanel/` holds the `.htaccess` files that do the job of `vercel.json`: change redirects and headers in both places.
+
+**Every change on `main` goes live by itself**, including publishes from the admin panel. `.github/workflows/deploy.yml` builds the site, and `scripts/deploy-cpanel.mjs` uploads the changed files over encrypted FTP. It deletes only files it uploaded itself, so cPanel's own files stay. Follow a run, or start one again, in the **Actions** tab on GitHub.
+
+Setting it up, once:
+1. In cPanel > FTP Accounts, add an account with a long generated password. Set **Directory** to exactly `public_html` (cPanel suggests a subfolder) so the login can reach nothing else.
+2. On GitHub, under Settings > Secrets and variables > Actions, add two repository secrets: `FTP_USERNAME` (the full name, such as `deploy@artistsatcore.com`) and `FTP_PASSWORD`.
+
+The admin server is not part of this, because that login cannot reach it. When `server/`, `src/build/` or `src/shared/` changed, run `npm run package:cpanel`, unpack `release/admin-api.zip` into `~/admin-api` and press **Restart** in cPanel > Setup Node.js App. To upload the site by hand, unpack the `release/site-*.zip` files inside `public_html`.
+
+The Node.js app uses Node 24, root `admin-api`, URL `api/admin` and startup file `app.cjs`. After a new install press **Run NPM Install**. Its environment variables are the five in the table above.
 
 ### Limits
 - Vercel accepts uploads up to 4.5 MB, so the panel shrinks larger pictures in the browser first. The web sizes are made on the server.

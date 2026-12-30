@@ -7,3 +7,6 @@ assets-src/generated/*.png.tmp
 
 # Generated per-film pages (src/build/film-entries.mjs)
 our-work/*/
+
+# Packages for cPanel (npm run package:cpanel)
+release/

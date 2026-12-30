@@ -1,0 +1,45 @@
+# Builds the site and uploads it to Hostingial after every change on main, including publishes from the admin panel.
+# Needs two repository secrets: FTP_USERNAME and FTP_PASSWORD. See README > Hosting on cPanel.
+name: Deploy to Hostingial
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One upload at a time. A running one is never cut off half way.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # The tests use real films and logos as examples. The panel checks content before it saves,
+      # so deleting one of those there must not stop the publish.
+      - name: Test code changes
+        if: ${{ !contains(github.event.head_commit.message, 'Published from the admin panel by') }}
+        run: npm test
+      - run: npm run build
+      - run: node scripts/package-cpanel.mjs --site-only
+      - name: Upload
+        run: node scripts/deploy-cpanel.mjs
+        env:
+          FTP_SERVER: s2-slmo.crazzydns.com
+          SITE_HOST: artistsatcore.com
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}

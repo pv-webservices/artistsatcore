@@ -11,9 +11,11 @@
     "images:optimize": "node scripts/optimize-images.mjs",
     "images:generate": "node --env-file=.env scripts/generate-images.mjs",
     "test": "node --test \"tests/*.test.mjs\"",
-    "admin:user": "node scripts/admin-user.mjs"
+    "admin:user": "node scripts/admin-user.mjs",
+    "package:cpanel": "vite build && node scripts/package-cpanel.mjs"
   },
   "devDependencies": {
+    "basic-ftp": "6.2.8",
     "vite": "^8.3.8"
   },
   "dependencies": {

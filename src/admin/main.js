@@ -11,7 +11,7 @@ import { PAGES } from '../shared/schema.mjs';
 const app = document.querySelector('#app');
 const PREVIEW_DELAY = 140;
 const DEPLOY_CHECK_MS = 5000;
-const DEPLOY_WAIT_MS = 6 * 60 * 1000;
+const DEPLOY_WAIT_MS = 10 * 60 * 1000;
 
 let ui = null; // elements of the open editor
 let view = { id: 'home', film: null };
@@ -208,7 +208,7 @@ async function sendPublish(note) {
 async function watchDeploy(commit) {
   const say = (text) => { ui.liveNote = text; drawBar(); };
   if (commit === 'local') { say('Saved to the project files'); toast('Saved to the project files on this computer.'); return; }
-  say('Published. The live site updates in about a minute…');
+  say('Published. The live site updates in a few minutes…');
   const until = Date.now() + DEPLOY_WAIT_MS;
   ui.watching = commit;
   while (Date.now() < until && ui.watching === commit) {
@@ -216,7 +216,7 @@ async function watchDeploy(commit) {
     const live = await fetch('/version.json', { cache: 'no-store' }).then((r) => r.json()).catch(() => null);
     if (live?.commit === commit) { say('Live on the site'); toast('Your changes are live.'); return; }
   }
-  if (ui.watching === commit) say('Published, but the live site has not updated yet. If it stays this way, ask your developer to check Vercel.');
+  if (ui.watching === commit) say('Published, but the live site has not updated yet. If it stays this way, ask your developer to check the latest deployment.');
 }
 
 /* ---------- Start ---------- */

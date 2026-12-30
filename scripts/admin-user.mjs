@@ -31,7 +31,7 @@ if (problem) {
   process.exitCode = 1;
 } else {
   console.log(`
-Add these in Vercel under Settings > Environment Variables:
+Add these to the hosting settings (cPanel > Setup Node.js App, or Vercel > Settings > Environment Variables):
 
 ADMIN_USERS=${email}=${await hashPassword(password)}
 SESSION_SECRET=${randomBytes(32).toString('base64url')}

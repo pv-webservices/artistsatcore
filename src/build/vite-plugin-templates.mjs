@@ -36,7 +36,7 @@ export default function templates() {
     generateBundle() {
       this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap(loadContent().content.films) });
       // The admin panel polls this to know when a published change has gone live.
-      this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ commit: process.env.VERCEL_GIT_COMMIT_SHA || 'local' }) });
+      this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ commit: process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA || 'local' }) });
     },
     transformIndexHtml: {
       order: 'pre',
